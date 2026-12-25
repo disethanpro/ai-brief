@@ -1,0 +1,273 @@
+{
+  "watching": [
+    {
+      "name": "**阿里 `Qwen-SVG`**（单 SVG 编码图像/动效/书法/声波）",
+      "domain": "数字人与短视频工具链",
+      "note": "**[12/21 复查仍仅论文与 README]** `QwenLM/Qwen-SVG` 仍未放出推理权重或可用 API，继续等待开源代码/权重",
+      "nextCheck": "2026-12-28",
+      "url": "https://github.com/QwenLM/Qwen-SVG"
+    },
+    {
+      "name": "**字节 `Seedance 2.6`（`3.0` 定档 2027 年初）**",
+      "domain": "AI 视频生成与精修",
+      "note": "**[12/20 完成规格比价，待真片实跑拍板]** ComfyUI `#18565` 实为 `720p–4K / 30s`（`30图+10视频+10音频` 超大参考池）；待用同一分镜同 `HappyWan Prime` / `Kling 4.5` / `Flow Omni Flash 1.2` 跑实片盲评后定主备顺序",
+      "nextCheck": "2026-12-27",
+      "url": "https://github.com/Comfy-Org/ComfyUI/commit/05a9c9af3146b32e49de607bde0b268eeb929067"
+    },
+    {
+      "name": "**阿里 `HappyWan Prime`（`45s` + `4K / 4K HDR` + 70 多模态参考）**",
+      "domain": "AI 视频生成与精修",
+      "note": "**[12/20 完成规格比价，待真片实跑拍板]** 唯一原生 `4K HDR`（`$0.84/s`，带参考视频 `$0.44/s`）且支持 `45s`；待用同一分镜实测 HDR 动态范围与 `Flow Omni Flash 1.2` 对比后定档",
+      "nextCheck": "2026-12-27",
+      "url": "https://github.com/Comfy-Org/ComfyUI/commit/35788a336db4f4e7b8f1cc6ce3d90ac851f6346c"
+    },
+    {
+      "name": "**快手 `Kling 4.5 Preview`**（`45s` 单次 + `480p` 草稿转 `1080p`）",
+      "domain": "AI 视频生成与精修",
+      "note": "**[12/20 完成规格比价，待真片实跑拍板]** 真 `45s` 且 `480p` 草稿（`~0.11元/s`）转 `1080p`（`~0.57元/s`）最省试错费；待与上两款及 `Flow Omni` 同题实测一致性",
+      "nextCheck": "2026-12-27",
+      "url": "https://github.com/Comfy-Org/ComfyUI/commit/61a333b81d5240502f66ec7afe0405385160c12f"
+    },
+    {
+      "name": "**字节即梦桌面端**（本地素材直拖 + 接 `ComfyUI`/`Blender`/一键进剪映）",
+      "domain": "3D 资产与物理光追",
+      "note": "**[12/22 确认已开放 macOS 官网下载]** `jimeng.jianying.com` 已放 Mac 端安装包（支持本地原格式留档 + 跨工具联动）；待下载实测向本机剪映导草稿顺滑度后定档",
+      "nextCheck": "2026-12-29",
+      "url": "https://jimeng.jianying.com"
+    },
+    {
+      "name": "**OpenAI `Skydive`**（macOS 10× 实时语音/视觉操控电脑）",
+      "domain": "AI 视听工程",
+      "note": "**[12/23 核验：已推 Mac（需 macOS 26+）及 Plus 假日试用到 1/2/2027]** Pro/Business Premium 已开放，Plus 限时体验至 1 月 2 日；不强求为它升 Pro 100 或升级系统，待稳定下放全量常规档或实测剪映操作准确率",
+      "nextCheck": "2027-01-03",
+      "url": "https://openai.com/index/meet-skydive"
+    },
+    {
+      "name": "**Google `Gemini` Mac 免费桌面操控**（隔离后台虚拟屏）",
+      "domain": "AI 视听工程",
+      "note": "**[12/23 核验：仍限美/日/韩/印个人英文账号]** 官方虽已对个人免费，但地区限制未解（12/16 本机实测切英文仍未出入口）；继续等扩区后复查",
+      "nextCheck": "2026-12-30",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free"
+    },
+    {
+      "name": "**阿里 `HappyOyster 1.5`**（1s 实时文本控画面 + 3min 720p 世界模型）",
+      "domain": "AI 视听工程",
+      "note": "开放公共可测入口或 API，且画质从 720p 提升至 1080p 可作正式 B-roll",
+      "nextCheck": "2026-12-26",
+      "url": "https://www.qbitai.com/2026/12/517377.html"
+    },
+    {
+      "name": "**字节 `Seed3D 3.0`**（多视图直出 200–350 万面微表面高模）",
+      "domain": "3D 资产与物理光追",
+      "note": "**[12/24 复核]**：ComfyUI 节点已确认 `low–ultra` 五档（10K–3.5M 面）、`micro/smooth` 开关及 4K/8K PBR 定价 `$0.652–$3.741`（另含纯白模节点）；待跑实车/工业件四视图减面重拓扑与接 Cycles（或配 `GameAsset-Tex-4B`）实测",
+      "nextCheck": "2027-01-03",
+      "url": "https://github.com/Comfy-Org/ComfyUI/commit/4cd0211e433881c7b939b136c1286b103988e991"
+    },
+    {
+      "name": "**Sandflow `Dust 9B` / `Sand3D`**（看图写 Blender `bpy` 代码）",
+      "domain": "3D 资产与物理光追",
+      "note": "关注是否放开商用许可（当前 `CC BY-NC 4.0`），并抽提 `Sand3D` 开源 `bpy` 零件封装语法",
+      "nextCheck": "2026-12-27",
+      "url": "https://huggingface.co/Sandflow/dust-research-v1-9b"
+    },
+    {
+      "name": "**`LTX Layout-to-Render` & `AlphaGen`**（ComfyUI 节点 / 开源 IC-LoRA）",
+      "domain": "AI 视听工程",
+      "note": "**[12/22 查清开源免费 + 云端单价]** 已开源 `Lightricks/LTX-2.5-22b-IC-LoRA-Layout-To-Render` 可走 云端 GPU 免费自跑；Comfy 云节点单价实查 `Layout-to-Render` 1080p 约 `$0.20/s`、`AlphaGen` 1080p 约 `$0.10/s`；待用 Blender 10s 灰模拍屏跑一次实测",
+      "nextCheck": "2026-12-28",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Layout-To-Render"
+    },
+    {
+      "name": "**兔展 `RabbitVis`（`UniWorld-Design`）**（中文海报 122 层拆图 + 真文字 PSD）",
+      "domain": "数字人与短视频工具链",
+      "note": "对比现用 `Nano Banana 3` 做一次高密度中文商业图拆层备选建档（待 12 月底 `UniWorld-V3` 发布）",
+      "nextCheck": "2026-12-28",
+      "url": "https://www.qbitai.com/2026/12/517585.html"
+    },
+    {
+      "name": "**Hyper3D `Rodin Rigging & Smart Low-Poly`**（自动绑骨 + 智能减面）",
+      "domain": "3D 资产与物理光追",
+      "note": "跑一次“图生高模 → Smart Low-Poly 减面 → Rigging 绑骨 → 进 Blender 5.3 渲染动作”全流程测试验可用度",
+      "nextCheck": "2026-12-26",
+      "url": "https://github.com/Comfy-Org/ComfyUI/commit/a9d0f809a72b3987c2eb14592d2d8911493578fa"
+    },
+    {
+      "name": "**`Comfy-Tatami`**（Apache 2.0 单图生成 5 张全套 PBR 贴图）",
+      "domain": "3D 资产与物理光追",
+      "note": "**[12/25 复核]**：HF 下载量已涨至 73.9 万（450 Likes），确认 5 LoRA 对应 `Qwen-Image-Edit-2509` + `Marigold v2`（INT8）；待拿一张机械金属/皮革实拍图跑通 5 贴图进 Cycles 验细节后正式写入对应视听管线",
+      "nextCheck": "2027-01-04",
+      "url": "https://huggingface.co/Comfy-Org/Comfy-Tatami"
+    },
+    {
+      "name": "**`OpenChatCut` / `onetake` / `bang-motion`**（本地对话多轨剪辑 / 连续一镜到底 / 单 HTML 发布片）",
+      "domain": "AI 质检与 Agent 工程",
+      "note": "跑完 `video-talkcraft` 与 `video-use` 试点后，按需抽测 1 项验证是否优于现有 `HyperFrames` 与剪映草稿流",
+      "nextCheck": "2026-12-27",
+      "url": "https://github.com/0xsline/OpenChatCut"
+    },
+    {
+      "name": "**爱诗 `PixVerse V7`（`PixVerse-Omni`）**（90s 原生 2K + 0.1s 级时间戳切镜）",
+      "domain": "AI 视频生成与精修",
+      "note": "并入四强真片同题盲评（对比 `Flow Omni` / `Seedance 2.6` / `Kling 4.5` / `HappyWan Prime`），核验 API 单价与真实物理一致性",
+      "nextCheck": "2026-12-27",
+      "url": "https://arxiv.org/abs/2612.25958"
+    },
+    {
+      "name": "**Apple `FLiTo`**（Mac MLX 3.2s / 1 步图生 3D 高斯 + PBR 网格）",
+      "domain": "3DGS × 物理光追",
+      "note": "限 `apple-amlr` 非商用研究许可；待在本机 M4 实测 `flito_1step` 显存占用与吐出高斯 `.ply` 进 Blender 5.3 的可用度",
+      "nextCheck": "2026-12-28",
+      "url": "https://github.com/apple-aiml-research/ml-flito"
+    },
+    {
+      "name": "**Topaz `Starlight 2.7` / `Hyperion 3` & Meta `Muse Video 2`**（ComfyUI `#18574` / `#18553`）",
+      "domain": "数字人与短视频工具链",
+      "note": "待按需抽测 `Starlight 2.7` 对 720p `LongCat/Realita` 数字人升 1080p/4K 的细节自然度及 Comfy 点数开销",
+      "nextCheck": "2026-12-29",
+      "url": "https://github.com/comfyanonymous/ComfyUI/commit/ae9140a4"
+    },
+    {
+      "name": "**World Labs `Martel`**（单图+俯视布局图 1 分钟出可编辑 3D 高斯+PBR 网格）",
+      "domain": "3DGS × 物理光追",
+      "note": "核验实际账号导出 `.spz/.glb` 所在付费档位与 Blender 5.3 OpenCV→OpenGL 轴向转换实效",
+      "nextCheck": "2026-12-30",
+      "url": "https://www.worldlabs.ai/blog/martel"
+    },
+    {
+      "name": "**ComfyUI `Ideogram 4.6 Layerize` & `Qwen/Qwen-Image-Layered`**（PS 级多层 RGBA 拆图）",
+      "domain": "商业视觉与演示录屏",
+      "note": "在 云端 GPU 实测一次开源 `Qwen-Image-Layered`（Apache 2.0）对比现有 `Nano Banana 3` 对复杂中文海报的拆层干净度",
+      "nextCheck": "2026-12-30",
+      "url": "https://github.com/QwenLM/Qwen-Image-Layered"
+    },
+    {
+      "name": "**`GameAsset-Tex-4B`**（Apache 2.0 本地 8.29GB 显存 2K PBR 多视角贴图 LoRA）",
+      "domain": "3D 资产与物理光追",
+      "note": "在 云端 GPU 上拿一个 Blender 或 `Seed3D` 纯白模实测 `fp8_e4m3fn`（1536px 10 视角→2K `sharp_anchor_v2` 烘焙）金属与机械件 PBR 贴图锐度",
+      "nextCheck": "2026-12-31",
+      "url": "https://github.com/studie-tech/GameAsset-Tex-4B"
+    },
+    {
+      "name": "**`Pruna P-Video-2 Pro Replace & Lipsync` / `Eleven Lipsync`**（云端换人换口型备选）",
+      "domain": "配乐与声音工程",
+      "note": "对比自建 `SenseNova-Realita`：实测一次 `P-Video-2 Pro Replace` 运镜保真度（$0.1716/s@1080p）与 `Eleven Lipsync` 4K 出海配音延迟",
+      "nextCheck": "2026-12-31",
+      "url": "https://github.com/Comfy-Org/ComfyUI/commit/28a70744d5"
+    },
+    {
+      "name": "**OpenAI `GPT-Ada (Voyager)` & `UniVA-Skill`**（代码驱动 3D 工程 / 99 技能导演契约）",
+      "domain": "3D 资产与物理光追",
+      "note": "跟踪 `GPT-Ada` 是否开放公测；评估借鉴 `UniVA-Skill`（MIT）“冻结 Prompt 契约 + 人审后执行”结构防长片返工",
+      "nextCheck": "2027-01-07",
+      "url": "https://arxiv.org/abs/2612.37753"
+    },
+    {
+      "name": "**`ComfyUI SDForcer`**（O-Voxel + 体素级 SDF 表面距离监督 3D 几何 VAE）",
+      "domain": "3D 资产与物理光追",
+      "note": "待官方 ComfyUI 示例工作流稳定后，在 云端 GPU 同图对比 `Direct3D-V3-1.1` 与 `SDForcer` 硬表面锐度",
+      "nextCheck": "2027-01-04",
+      "url": "https://github.com/Comfy-Org/ComfyUI/commit/25c0ed2844"
+    },
+    {
+      "name": "**Eyeline Labs `Swivel`**（Apache-2.0，基于 `Wan 2.2` 的 6-DoF 方块旋转控视频 + 局部重绘）",
+      "domain": "3D 资产与物理光追",
+      "note": "在 云端 GPU 实测一次用 3D 方块轨迹驱动产品/人物旋转视频的物理一致性与显存占用",
+      "nextCheck": "2027-01-04",
+      "url": "https://huggingface.co/Eyeline-Labs/Swivel"
+    },
+    {
+      "name": "**`Code2Object` & `SolarWM-Lite`**（3D 代码拓扑评估框架 / 33B 4 步可插拔记忆 LoRA 世界模型）",
+      "domain": "3D 资产与物理光追",
+      "note": "跟踪两篇 arXiv 论文是否放出开源代码/权重，借鉴 `Code2Object` 拓扑与语义可改性检查思路",
+      "nextCheck": "2027-01-08",
+      "url": "https://arxiv.org/abs/2612.39734"
+    }
+  ],
+  "adopted": [
+    {
+      "name": "**Google Nano Banana 3**（真 RGBA 透明底 + 分层）",
+      "date": "2026-12-09",
+      "domain": "AI 视频生成与精修",
+      "note": "本机 `image-generator` 实测输出真 `1024×1024 RGBA` 透明图层"
+    },
+    {
+      "name": "**Blender 5.3 原生 3DGS 高斯泼溅 × 真机光追**",
+      "date": "2026-12-12",
+      "domain": "3DGS × 物理光追",
+      "note": "本机 M4 实测 78.6 万点 `.spz` + `FC100` 空间粒子显影 72 帧通过"
+    },
+    {
+      "name": "**GPT-6.3 Astra 原生音视频盲审**",
+      "date": "2026-12-12",
+      "domain": "AI 视频生成与精修",
+      "note": "走 `本地盲审通道` 包月 `$0` 通道实测听出原声换气并抓出 `0.4s` 字幕偏差"
+    },
+    {
+      "name": "**HyperFrames `0.10.70`**（`render --background` 后台渲染 + HDR 单线程零色偏 + `--gpu --crf 0` 高码率修复 + `check` 多核口播防遮挡）",
+      "date": "2026-12-25",
+      "domain": "数字人与短视频工具链",
+      "note": "本机从 `0.10.67` 升至 `0.10.70`，新增后台脱离终端渲染与 HDR 色彩统一，延续三层无损人前字后合片铁律与外链 `--include-outside-files` 护栏"
+    },
+    {
+      "name": "**`TRELLIS.2-Turbo` + `Direct3D-V3-1.1` + `TRELLIS.2-4B-Quantum-MLX`**（全开源 MIT 3D 粗模→400 万面体素精修链路）",
+      "date": "2026-12-25",
+      "domain": "3D 资产与物理光追",
+      "note": "确立缺官方 CAD 时的全开源商用辅助资产链（M4 4GB 离线预览 / 云端 4.5× 粗模 → `1536³` 无 Latent 体素雕刻精修 → Blender 6.2 材质收口），明确不可替代核心英雄件毫米级装配"
+    },
+    {
+      "name": "**`BFL Flux Video Upscale V2` + `Seedance 2.6 Flash 480p`**（480p 草稿抽卡 → 60s 4K 精修）",
+      "date": "2026-12-24",
+      "domain": "数字人与短视频工具链",
+      "note": "确立 24/30fps AI 空镜与废片精修路由（支持 `1.0x` 原地去糊重构、最高 60s、单帧 14.4 MP），明确禁止直接用于 8K60 Blender 光追母带"
+    },
+    {
+      "name": "**ComfyUI `v0.49.0 → v0.50.0`（无缝贴图 / `Ideogram 4.6 + Snapback` / `ForecastCache` / `Layerize`）**",
+      "date": "2026-12-23",
+      "domain": "3D 资产与物理光追",
+      "note": "云端备选工艺库已升至 `v0.50.0`：含无缝 PBR 贴图、`Snapback` 局部改字、`ForecastCache` 视频预测加速（`15%–90%`、`max_skip=2` 省 CU）及 `Layerize` 拆层入口"
+    },
+    {
+      "name": "**四强视频引擎路由表（`Flow Omni` / `Seedance 2.6` / `Kling 4.5` / `HappyWan Prime`）**",
+      "date": "2026-12-20",
+      "domain": "AI 视频生成与精修",
+      "note": "已将四强实查规格与单价写入对应视听管线 选型路由；观察池保留后续真片 4 选 1 盲评项"
+    },
+    {
+      "name": "**Google `Lyria 4`（Flow Music 分轨与局部重编）**",
+      "date": "2026-12-16",
+      "domain": "配乐与声音工程",
+      "note": "48kHz 曲式大纲 + Stems 抽换 + 局部段重编；优先消耗 Flow Music 独立点数，纯 8K60 油管光追母带严禁混用带 SynthID 音轨"
+    },
+    {
+      "name": "**`shot-scraper video`**（Agent 写 YAML 自动录网页演示）",
+      "date": "2026-12-14",
+      "domain": "商业视觉与演示录屏",
+      "note": "本机 `` 接入，专治业务云平台/网页交互 B-roll 自动录屏"
+    },
+    {
+      "name": "**GPT-6.3 Astra 硬表面机械建模辅助**（包月 Codex 直出 Blender 5.3 脚本）",
+      "date": "2026-12-14",
+      "domain": "3D 资产与物理光追",
+      "note": "实测一次生成 162 件/6.5 万面 360° 电影镜头（含卡口 8 触点与 9 叶片无穿模开合）；但须人工/对应视听管线 复核字环朝向并替换 6.2 真光学镀膜，有机生物绑定仍禁纯代码硬搓"
+    },
+    {
+      "name": "**开源 `ACE Music V1 Flash`**（48kHz 长配乐 + 可改 ABC 乐谱，无 `SynthID` 水印）",
+      "date": "2026-12-21",
+      "domain": "配乐与声音工程",
+      "note": "补齐纯光追 8K60 油管母带无水印原声配乐路由（8–12GB 显存可跑，最高 10 分钟纯器乐，与 `Lyria 4` 分轨重编分工明确）"
+    },
+    {
+      "name": "**无 UV 包围盒自适应程序化显影着色器节点组**（借鉴 `REVEAL FX` / `3AGameFactory-VFX`）",
+      "date": "2026-12-21",
+      "domain": "3D 资产与物理光追",
+      "note": "以 `Generated` 包围盒坐标 + 单 `Progress (0→1)` 滑块无损叠加在 6.2 BSDF 后，零 UV、免买付费插件，受 HDR10 物理亮度护栏约束"
+    },
+    {
+      "name": "**商汤 `SenseNova-Realita V1.0`**（单卡 云端 GPU 因果流式数字人 + 分段手势切换）",
+      "date": "2026-12-21",
+      "domain": "数字人与短视频工具链",
+      "note": "云端高显存 GPU实测 实测同脸同声 `768×1280 @ 24fps` 209 帧仅推理 `95.74s`（峰值 ``，比 `LongCat-1.6` 快 ~10 倍），中途抬右手摊手再放下五指完整、零烧录字幕、原生延迟 `+26.2ms`；小表盘略软且沿用 H3 社区许可，与 `LongCat-1.6 (MIT)` 形成双引擎分工"
+    }
+  ],
+  "updatedAt": "2026-12-25 13:04 CST"
+}

@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-25",
+  "headline": "2026-12-25 · 全开源 MIT 3D 精修链路、Swivel 6-DoF 控镜与 HyperFrames 0.10.70",
+  "summary": "复核 Comfy-Tatami 单图 5 贴图商用进度；开源社区集中放出 Direct3D-V3-1.1 百万面体素精修、TRELLIS.2-Turbo 提速 4.5 倍、Eyeline Labs Swivel 6-DoF 旋转视频控制与 HyperFrames 0.10.70 后台渲染。",
+  "items": [
+    {
+      "title": "`Comfy-Org/Comfy-Tatami` 复核（下载破 73.9 万）+ ComfyUI 原生合入 `SDForcer`",
+      "watchlistTrigger": true,
+      "verdictType": "watch",
+      "verdictLabel": "持续观察",
+      "details": "`Comfy-Tatami`（Apache-2.0，单图出 `basecolor / normal / height / roughness / ao` 五张 PBR）下载量已涨至 73.9 万（450 Likes），5 组 LoRA 挂在 `Qwen-Image-Edit-2509 (INT8)` + `Marigold v2` VAE；12/24 ComfyUI 主干合入 `SDForcer`（#18610），在 `TRELLIS.2` 稀疏 VAE 上加入体素级隐式 SDF 表面距离监督，专治单图 3D 棱角发肉。",
+      "workflow": "`Comfy-Tatami` 适合给物理光追补足金属/岩石/织物全套 PBR 贴图；`SDForcer` 可与 `Direct3D-V3-1.1` 同图对比硬表面锐度。",
+      "scenario": "只有一张产品表面近拍图或实景墙面照时，一次拆出五张无缝 PBR 贴图直接喂进 Blender 物理材质节点打光。",
+      "verdictDetail": "持续观察（`Comfy-Tatami` 待实测硬表面 Cycles 质感；`SDForcer` 刚进主干待工作流稳定）。",
+      "sources": [
+        { "label": "Comfy-Org/Comfy-Tatami", "url": "https://huggingface.co/Comfy-Org/Comfy-Tatami" },
+        { "label": "ComfyUI SDForcer #18610", "url": "https://github.com/Comfy-Org/ComfyUI/commit/25c0ed2844" }
+      ]
+    },
+    {
+      "title": "MIT 开源 `Direct3D-V3-1.1`（`1536³` 无 Latent 精修）+ `TRELLIS.2-Turbo`（提速 4.5×）& Mac 离线 MLX 版",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "已纳入工具链",
+      "details": "`Direct3D-V3-1.1`（MIT，SIGGRAPH Asia 2026 升级版）在 `512³ / 1024³ / 1536³` 原生 SDF 体素上直接跑 DiT（22 层块 + 4 层 DINOv3 特征），将粗模精修至 ~400 万面锐利几何，ComfyUI 原生支持 `bf16/int8`；`TRELLIS.2-Turbo`（MIT）提速最高 4.5×；`TRELLIS.2-4B-Quantum-MLX` 在 Mac 上 512 预览仅占 4GB 内存。",
+      "workflow": "打通纯开源可商用 3D 辅助资产链：Apple Silicon 4GB 离线抽粗模看构图 → 云端 `Direct3D-V3-1.1` 洗出百万面锐利细节 → Blender 减面替换物理光学材质进 Cycles；严禁替代核心英雄件毫米级装配。",
+      "scenario": "机械拆解或影视 B-roll 缺辅助道具（复古外设、雕塑、护甲件）时，零商业 API 费用离线预演并精修进 8K60 光追。",
+      "verdictDetail": "已纳入开源 3D 辅助资产工具链，彻底摆脱商业 3D API 按件计费与版权顾虑。",
+      "sources": [
+        { "label": "Direct3D-V3-1.1 HF", "url": "https://huggingface.co/wushuang98/Direct3D-V3-1.1" },
+        { "label": "TRELLIS.2-Turbo HF", "url": "https://huggingface.co/voyager-so/TRELLIS.2-Turbo" },
+        { "label": "TRELLIS.2-4B-Quantum-MLX", "url": "https://huggingface.co/quantum-suite/TRELLIS.2-4B-Quantum-MLX" }
+      ]
+    },
+    {
+      "title": "Eyeline Labs `Swivel`（Apache-2.0，ICLR 2027：`Wan 2.2` 6-DoF 旋转可控视频 + 局部重绘）",
+      "watchlistTrigger": false,
+      "verdictType": "watch",
+      "verdictLabel": "持续观察",
+      "details": "Netflix 旗下 Eyeline Labs 开源基于 `Wan2.2-Fun-A14B-Control` 的双专家权重：从视频提取部件 6 自由度位移与旋转，用 3D 方块表达轨迹，驱动首帧图像严格按方块旋转平移生成视频，同一权重还支持视频局部 Mask 重绘。",
+      "workflow": "可用三维软件导出简单方块轨迹，精准控制开源视频的旋转角度，也可用于实拍短视频局部穿帮修补。",
+      "scenario": "产品精修海报作为首帧，用旋转方块精确控镜绕拍；或实拍画面里圈选 Mask 替换桌面小道具同时保住环境光影。",
+      "verdictDetail": "持续观察（已纳入追踪池，待云端实测旋转物理连贯度）。",
+      "sources": [
+        { "label": "Eyeline-Labs/Swivel HF", "url": "https://huggingface.co/Eyeline-Labs/Swivel" },
+        { "label": "Swivel Project Page", "url": "https://eyeline-labs.github.io/Swivel" }
+      ]
+    },
+    {
+      "title": "`HyperFrames v0.10.68 → v0.10.70` 连发三版（`render --background` 后台渲染 + HDR 零色偏）",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "已纳入工具链",
+      "details": "`v0.10.70` 新增 `render --background`（关终端继续后台渲染，打印 PID、日志与停止命令）；`v0.10.69` 将 HDR 片段统一改单线程转换消除分段色偏，修掉无声片段报错；`v0.10.68` 大视频目录响应再提速，`publish` 连实况照片内嵌视频 GPS 一并剥离。",
+      "workflow": "长口播或代码 MV 导出时用 `render --background` 解放终端，HDR 混剪彻底告别分段色偏。",
+      "scenario": "夜间批量挂多个 1080p/4K 数字人或动态图形工程后台渲染，按日志盯进度且保证 HDR 色彩一致。",
+      "verdictDetail": "已升级实装至 `0.10.70`，直接提升批量渲染与 HDR 混剪稳定性。",
+      "sources": [
+        { "label": "HyperFrames v0.10.70", "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.70" },
+        { "label": "HyperFrames v0.10.69", "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.69" },
+        { "label": "HyperFrames v0.10.68", "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.68" }
+      ]
+    },
+    {
+      "title": "arXiv 12/24 双响：`Code2Object`（3D 代码拓扑评测）+ `SolarWM-Lite`（33B 4 步可插拔记忆世界模型）",
+      "watchlistTrigger": false,
+      "verdictType": "watch",
+      "verdictLabel": "持续观察",
+      "details": "`Code2Object`（368 资产 / 1,104 任务 / 17 项指标）实证「渲染图看着像 ≠ 拓扑干净或后续改得动」；`SolarWM-Lite` 仅精选 6.7 万条（<5%）干净运镜微调 33B `MiniMax-H3`，FVD 降 23%、省 4/5 步数，事件与记忆做成可插拔 LoRA 直挂 4 步学生模型，免重蒸馏跑出 768p @ 24.4 FPS。",
+      "workflow": "大模型写 Blender 代码必须独立验拓扑与参数可改度；做视频或数字人微调宁要少量极干净素材，不要堆脏数据。",
+      "scenario": "升级参数化建模验收标准，以及筛选高质量微调样本集时直接复用这两条经验红线。",
+      "verdictDetail": "持续观察（两篇刚登 arXiv 尚未放权重，持续跟踪开源进展）。",
+      "sources": [
+        { "label": "Code2Object arXiv:2612.39734", "url": "https://arxiv.org/abs/2612.39734" },
+        { "label": "SolarWM-Lite arXiv:2612.39765", "url": "https://arxiv.org/abs/2612.39765" }
+      ]
+    }
+  ],
+  "editorial": [
+    {
+      "title": "「精修器」比「大一统黑盒」更接近真实工业",
+      "body": "`Direct3D-V3-1.1` 只卷粗模到 400 万面雕刻精修，`GameAsset-Tex-4B` 只卷白模 2K 换肤。影视和硬件可视化本就是分工序流水线，开源可替换的单点极致工具比押宝黑盒稳得多。"
+    },
+    {
+      "title": "「少即是多」的数据洁癖正在反杀算力堆砌",
+      "body": "`SolarWM-Lite` 用不到 5% 的干净运镜反超百万级大杂烩，和经营内容账号一模一样——十条废片拉低完播，不如一条构图声音节奏都干净的标杆片撑起溢价。"
+    },
+    {
+      "title": "「看着像」和「改得动」是业余和专业的分界线",
+      "body": "`Code2Object` 戳破了 AI 3D 代码的视觉幻觉：截图唬人很容易，把某个零件改大 2 毫米还不炸拓扑才叫工程。"
+    }
+  ]
+}

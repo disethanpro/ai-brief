@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>然策视听 · AI 视听情报站 & 8K60 光追作品集</title>
+  <meta name="description" content="戚然（Ethan ss）的每日 AI 视听增量早报、公开技术风向标与 8K60 真 HDR10 物理光追硬件拆解代表作。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141413'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23C43A22'/%3E%3Cpath d='M16 32a16 16 0 0 1 32 0' fill='none' stroke='%23F6F3EC' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">然策视听</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">AI 视听情报与作品站</span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-btn is-active" data-tab="brief">每日早报</button>
+        <button class="nav-btn" data-tab="works">8K60 代表作</button>
+        <button class="nav-btn" data-tab="radar">技术风向标</button>
+      </nav>
+
+      <div class="controls">
+        <div class="date-stepper" id="dateStepper">
+          <button type="button" class="step-btn" id="prevBtn" title="上一期" aria-label="上一期">&lsaquo;</button>
+          <select id="dateSelect" class="date-select" aria-label="选择期号"></select>
+          <button type="button" class="step-btn" id="nextBtn" title="下一期" aria-label="下一期">&rsaquo;</button>
+        </div>
+        <button type="button" class="theme-btn" id="themeBtn" title="切换浅色/暗室模式">暗室</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- 顶部作者声明 + 8K60 代表作橱窗 -->
+    <section class="hero-showcase">
+      <div class="hero-copy">
+        <div class="hero-kicker mono">RANCE AUDIOVISUAL LAB · HANGZHOU</div>
+        <h1 class="hero-title">物理光追与 AI 视听工程笔记</h1>
+        <p class="hero-desc">
+          由戚然（Ethan ss）持续更新。每天 08:30 从一手仓库、论文与工具更新中筛出 3–5 条真正可落地的视听硬货——滤掉公关稿和 PPT 期货，只留经得起实操检验的真东西。
+        </p>
+        <div class="hero-links">
+          <a class="btn-primary" href="https://www.youtube.com/@ethanss6387" target="_blank" rel="noopener noreferrer">YouTube 8K60 频道 &nearr;</a>
+          <a class="btn-ghost" href="https://github.com/disethanpro" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+        </div>
+      </div>
+
+      <div class="hero-works-grid">
+        <a class="work-mini" href="https://youtu.be/9uNOr2PMmI4" target="_blank" rel="noopener noreferrer">
+          <div class="work-thumb-box has-hover">
+            <img class="img-main" src="assets/works/gfx100rf-exploded.jpg" alt="Fujifilm GFX100RF 8K60 HDR10 54模块纯代码机械拆解" loading="eager" />
+            <img class="img-hover" src="assets/works/gfx100rf-obsidian.jpg" alt="Fujifilm GFX100RF 黑曜石暗室实机渲染" loading="lazy" />
+            <span class="work-tag mono">4320p60 HDR10</span>
+          </div>
+          <div class="work-mini-meta">
+            <div class="work-mini-title">Fujifilm GFX100RF · 54 模块纯代码拆解</div>
+            <div class="work-mini-sub">38.3 万面参数化建模 · 薄膜干涉镜片 · 原生 8K 矢量 HUD</div>
+          </div>
+        </a>
+
+        <a class="work-mini" href="https://youtu.be/zBdgx6qGmnY" target="_blank" rel="noopener noreferrer">
+          <div class="work-thumb-box">
+            <img class="img-main" src="assets/works/fc100-hangar.jpg" alt="DJI FlyCart 100 8K60 HDR10 25模块机械拆解" loading="eager" />
+            <span class="work-tag mono">4320p60 HDR10</span>
+          </div>
+          <div class="work-mini-meta">
+            <div class="work-mini-title">DJI FlyCart 100 · 25 模块工业级拆解</div>
+            <div class="work-mini-sub">75 万面真实工程模型 · 16-bit 线性光追 · 物理拟音</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 视图 1：每日早报 -->
+    <section id="view-brief" class="view is-visible">
+      <div class="masthead">
+        <div class="masthead-meta">
+          <span class="mono" id="issueDate">LOADING...</span>
+          <span class="dot-sep">·</span>
+          <span id="issueStats">每日 08:30 北京时间更新</span>
+        </div>
+        <h2 class="masthead-title" id="issueHeadline">AI 视听与工具增量早报</h2>
+        <p class="masthead-lead" id="issueSummary"></p>
+      </div>
+
+      <div id="itemsList" class="cards"></div>
+
+      <section class="editorial-box" id="editorialBox" hidden>
+        <div class="editorial-head">
+          <span class="kicker">EDITORIAL NOTE</span>
+          <h2>文学与真实场景价值拓展</h2>
+        </div>
+        <ol id="editorialList" class="editorial-list"></ol>
+      </section>
+    </section>
+
+    <!-- 视图 2：8K60 代表作详情 -->
+    <section id="view-works" class="view">
+      <div class="radar-head">
+        <h2>已公开发布代表作（YouTube 4320p60 HDR10）</h2>
+        <p class="radar-sub">坚持物理真实曝光与 16-bit 线性光追管线，拒绝人工过曝假发光与低清 AI 抽卡。</p>
+      </div>
+
+      <div class="works-detail-list">
+        <article class="work-card">
+          <div class="work-card-media">
+            <img src="assets/works/gfx100rf-exploded.jpg" alt="Fujifilm GFX100RF 54模块爆炸拆解" />
+            <img src="assets/works/gfx100rf-obsidian.jpg" alt="Fujifilm GFX100RF 黑曜石暗室实机" />
+          </div>
+          <div class="work-card-body">
+            <div class="work-card-top">
+              <span class="badge badge-trigger mono">8K · 60FPS · TRUE HDR10</span>
+              <span class="mono muted">YouTube 实发 4320p60 HDR</span>
+            </div>
+            <h3>Fujifilm GFX100RF · 54 模块纯代码物理光追拆解</h3>
+            <p>
+              全片由 Python 参数化脚本驱动 38.3 万面 54 个独立机械模块——包含沉金 PCB 走线、102MP 中画幅传感器、十片光学镜片与薄膜干涉镀膜、九叶片真实开合光圈及滚花旋钮。输出 16-bit 线性 OpenEXR 经 Rec.2020 PQ10 封装，配原生 8K 矢量工程 HUD 与 48kHz 程序化机械拟音。
+            </p>
+            <div class="work-actions">
+              <a class="btn-primary" href="https://youtu.be/9uNOr2PMmI4" target="_blank" rel="noopener noreferrer">在 YouTube 观看 8K60 HDR 原片 &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-card-media single">
+            <img src="assets/works/fc100-hangar.jpg" alt="DJI FlyCart 100 暗室机库 8K60 光追" />
+          </div>
+          <div class="work-card-body">
+            <div class="work-card-top">
+              <span class="badge badge-trigger mono">8K · 60FPS · TRUE HDR10</span>
+              <span class="mono muted">YouTube 实发 4320p60 HDR</span>
+            </div>
+            <h3>DJI FlyCart 100 · 75 万面 25 模块重型无人机机械拆解</h3>
+            <p>
+              基于 75 万面毫米级真实工业结构模型，构建黑曜石暗室机库光影与同轴双桨加速动态，叠加三维投影的原生 8K 工程呼出线与 `[ ]` 自动对焦追踪框，在 YouTube 稳定触发 AV1 10-bit 4320p60 HDR 高码率流。
+            </p>
+            <div class="work-actions">
+              <a class="btn-primary" href="https://youtu.be/zBdgx6qGmnY" target="_blank" rel="noopener noreferrer">在 YouTube 观看 8K60 HDR 原片 &nearr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 视图 3：公开版技术风向标（已脱敏） -->
+    <section id="view-radar" class="view">
+      <div class="radar-head">
+        <h2>公开技术风向标（Tech Radar）</h2>
+        <p class="radar-sub">仅展示经一线实测的公开工具选型判断，内部工程参数、配方细节与成本账本已做脱敏隐藏。</p>
+      </div>
+
+      <div class="radar-section">
+        <h3 class="radar-section-title"><span class="badge badge-adopt">已验证可用</span> 一线实测过关的视听与 3D 工具链</h3>
+        <div class="table-wrap">
+          <table class="radar-table">
+            <thead>
+              <tr>
+                <th>技术 / 工具</th>
+                <th>归类</th>
+                <th>实测简评</th>
+                <th>日期</th>
+              </tr>
+            </thead>
+            <tbody id="adoptedBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="radar-section">
+        <h3 class="radar-section-title"><span class="badge badge-watch">持续追踪</span> 具备潜力、待继续核验的新方向</h3>
+        <div class="table-wrap">
+          <table class="radar-table">
+            <thead>
+              <tr>
+                <th>技术 / 工具</th>
+                <th>应用方向</th>
+                <th>观察要点</th>
+                <th>复查日</th>
+              </tr>
+            </thead>
+            <tbody id="watchingBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>然策视听 · 戚然（Ethan ss）· AI 视听工程与物理光追</span>
+      <span class="mono" id="updatedAt"></span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
