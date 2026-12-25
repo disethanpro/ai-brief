@@ -312,6 +312,16 @@
     state.brief = null;
     summaryExpanded = false;
     syncStepper();
+    // Never leave the previous issue under a newly selected date.
+    $("issue").setAttribute("aria-busy", "true");
+    $("issueStatus").hidden = false;
+    $("issueStatus").textContent = t("loading");
+    $("editorial").hidden = $("endStar").hidden = true;
+    $("summaryToggle").hidden = $("issueSummary").hidden = true;
+    $("issueDate").textContent = t("issueOf", { date });
+    for (const id of ["items", "issueTitle", "issueSummary", "issueStats", "editorialList"]) {
+      $(id).replaceChildren();
+    }
     if (pushUrl) {
       const url = new URL(location.href);
       url.searchParams.set("date", date);
@@ -320,6 +330,7 @@
     try {
       const brief = await fetchJson(`data/${date}.json`);
       if (token !== loadToken) return;
+      if (brief.date !== date) throw new Error("Issue date mismatch");
       state.brief = brief;
       $("issueStatus").textContent = "";
       renderBrief();
@@ -327,11 +338,9 @@
       if (token !== loadToken) return;
       state.brief = null;
       $("issueStatus").hidden = false;
-      $("editorial").hidden = $("endStar").hidden = true;
-      $("summaryToggle").hidden = $("issueSummary").hidden = true;
-      $("items").innerHTML = $("issueTitle").innerHTML = $("issueSummary").innerHTML = $("issueStats").innerHTML = "";
-      $("issueDate").textContent = t("issueOf", { date });
       showError($("issueStatus"), t("loadError", { e: err.message }), () => loadDate(date, pushUrl));
+    } finally {
+      if (token === loadToken) $("issue").removeAttribute("aria-busy");
     }
   }
 
