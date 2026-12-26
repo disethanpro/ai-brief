@@ -52,8 +52,8 @@
     {
       "name": "**阿里 `HappyOyster 1.5`**（1s 实时文本控画面 + 3min 720p 世界模型）",
       "domain": "AI 视听工程",
-      "note": "开放公共可测入口或 API，且画质从 720p 提升至 1080p 可作正式 B-roll",
-      "nextCheck": "2026-12-26",
+      "note": "**[12/26 复核]**：已上线阿里云百炼（`happyoyster-1.5-adventure`，开世界 `¥0.05`、480p `¥0.2/s`、720p `¥0.3/s`，支持 1s 控画面与 10min 连续生成），但最高仍封顶 720p/24fps；继续等升至 1080p 再作正式 B-roll",
+      "nextCheck": "2027-01-09",
       "url": "https://www.qbitai.com/2026/12/517377.html"
     },
     {
@@ -87,8 +87,8 @@
     {
       "name": "**Hyper3D `Rodin Rigging & Smart Low-Poly`**（自动绑骨 + 智能减面）",
       "domain": "3D 资产与物理光追",
-      "note": "跑一次“图生高模 → Smart Low-Poly 减面 → Rigging 绑骨 → 进 Blender 5.3 渲染动作”全流程测试验可用度",
-      "nextCheck": "2026-12-26",
+      "note": "**[12/26 复核]**：已查实 ComfyUI 单次消耗 Gen-2.5 158–316 点 + Smart Low-Poly 226.3 点 + Rigging 226.3 点，全套付费偏高（且开源已有 `TRELLIS.2-Turbo + Direct3D-V3-1.1`）；仅留作高预算角色绑定特例，到期未用即归档淘汰",
+      "nextCheck": "2027-01-10",
       "url": "https://github.com/Comfy-Org/ComfyUI/commit/a9d0f809a72b3987c2eb14592d2d8911493578fa"
     },
     {
@@ -181,6 +181,27 @@
       "note": "跟踪两篇 arXiv 论文是否放出开源代码/权重，借鉴 `Code2Object` 拓扑与语义可改性检查思路",
       "nextCheck": "2027-01-08",
       "url": "https://arxiv.org/abs/2612.39734"
+    },
+    {
+      "name": "**`limin112/Open3DBuilds`**（Apache-2.0，Agent 实时参数化 CAD + 浏览器点哪改哪 + 碰撞壁厚自检）",
+      "domain": "3D 资产与物理光追",
+      "note": "装入本机技能池后实测改一次光伏挂架/机械外壳 STEP 导 Blender，验 1.4GB CadQuery 运行时顺滑度",
+      "nextCheck": "2027-01-02",
+      "url": "https://github.com/limin112/Open3DBuilds"
+    },
+    {
+      "name": "**`lemomo-ai/lemo-opuscar`**（3.3 万星 99 种纯代码短片流 + 「视频排练转代码」法）",
+      "domain": "3D 资产与物理光追",
+      "note": "仓库标 `NOASSERTION` 缺明确开源许可；仅抽样拆解「3D 地图解说 + 音画直出脚本」作设计参考，不整包引入",
+      "nextCheck": "2027-01-09",
+      "url": "https://github.com/lemomo-ai/lemo-opuscar"
+    },
+    {
+      "name": "**商汤 `SenseNova-Decision-4B`**（Apache-2.0，8GB 本地单步输出结构化决策/视频时间戳）",
+      "domain": "AI 视频生成与精修",
+      "note": "有多条长素材需要自动抽高光起止时间戳时，在本地跑通一次 Q8 GGUF 实测准确率",
+      "nextCheck": "2027-01-09",
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B"
     }
   ],
   "adopted": [
@@ -242,7 +263,7 @@
       "name": "**`shot-scraper video`**（Agent 写 YAML 自动录网页演示）",
       "date": "2026-12-14",
       "domain": "商业视觉与演示录屏",
-      "note": "可用于自动录制网页交互演示"
+      "note": "本机 接入，专治业务云平台/网页交互 B-roll 自动录屏"
     },
     {
       "name": "**GPT-6.3 Astra 硬表面机械建模辅助**（包月 Codex 直出 Blender 5.3 脚本）",
@@ -266,8 +287,8 @@
       "name": "**商汤 `SenseNova-Realita V1.0`**（单卡 云端 GPU 因果流式数字人 + 分段手势切换）",
       "date": "2026-12-21",
       "domain": "数字人与短视频工具链",
-      "note": "云端高显存 GPU 实测同脸同声 `768×1280 @ 24fps` 209 帧仅推理 `95.74s`（比 `LongCat-1.6` 快 ~10 倍），中途抬右手摊手再放下五指完整、零烧录字幕、原生延迟 `+26.2ms`；小表盘略软且沿用 H3 社区许可，与 `LongCat-1.6 (MIT)` 形成双引擎分工"
+      "note": "云端高显存 GPU 实测同脸同声 `768×1280 @ 24fps` 209 帧仅推理 `95.74s`（峰值 ，比 `LongCat-1.6` 快 ~10 倍），中途抬右手摊手再放下五指完整、零烧录字幕、原生延迟 `+26.2ms`；小表盘略软且沿用 H3 社区许可，与 `LongCat-1.6 (MIT)` 形成双引擎分工"
     }
   ],
-  "updatedAt": "2026-12-25 13:04 CST"
+  "updatedAt": "2026-12-26 08:33 CST"
 }

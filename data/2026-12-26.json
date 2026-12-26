@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-26",
+  "headline": "2026-12-26 · Open3DBuilds 实时 CAD、视频排练转代码与 HyperFrames 0.10.72",
+  "summary": "复核 HappyOyster 1.5（百炼 API 已上但仍封顶 720p）与 Rodin 减面绑骨点数门槛；重点关注 Apache-2.0 参数化 CAD 技能 Open3DBuilds、视频排练转代码与 99 种纯代码短片流 Lemo-Opuscar、Antigravity 官方 Blender 插件、以及 HyperFrames 0.10.72。",
+  "items": [
+    {
+      "title": "到期复核：`HappyOyster 1.5` 上线百炼 API + `Rodin Rigging` 点数拆解",
+      "watchlistTrigger": true,
+      "verdictType": "watch",
+      "verdictLabel": "持续观察",
+      "details": "阿里 `HappyOyster 1.5` 已在阿里云百炼开放 `happyoyster-1.5-adventure` 等接口（支持 1 秒内实时文本改环境与 10 分钟连续生成，开世界 ¥0.05、480p ¥0.2/s、720p ¥0.3/s），但画质仍封顶 720p/24fps；`Hyper3D Rodin` 在 ComfyUI 单跑高模 + `Smart Low-Poly`（226.3 点）+ `Rigging`（226.3 点）一次约耗 610–770 点。",
+      "workflow": "`HappyOyster 1.5` 目前仅适合交互式试镜；已有 MIT 开源 `TRELLIS.2-Turbo + Direct3D-V3-1.1` 兜底静态 3D 资产，不必为日常道具硬烧 `Rodin` 高额点数。",
+      "scenario": "快速验证交互式场景走向时按秒调百炼 720p 试镜头，正式 B-roll 与机械道具仍坚持本地 8K60 光追与开源精修链。",
+      "verdictDetail": "持续观察（`HappyOyster 1.5` 等 1080p；`Rodin` 仅留作高预算角色绑定特例）。",
+      "sources": [
+        { "label": "HappyOyster 1.5 报道", "url": "https://www.qbitai.com/2026/12/517377.html" },
+        { "label": "ComfyUI Rodin 节点", "url": "https://github.com/Comfy-Org/ComfyUI/commit/a9d0f809a72b3987c2eb14592d2d8911493578fa" }
+      ]
+    },
+    {
+      "title": "Apache-2.0 `Open3DBuilds`（浏览器实时看 AI 写 CadQuery 建模 + 点哪改哪）",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "值得接入",
+      "details": "12/24–25 开源的 `limin112/Open3DBuilds`（Apache-2.0）兼容技能规范：用 CadQuery 生成参数化 CAD（首次后台装 1.4GB 运行时），浏览器画布实时一刀一刀生长展示，点选零件任意位置批注即可驱动定点修改；内置红标碰撞干涉检查、壁厚与间隙校验，可导 `3MF / STL / STEP`。",
+      "workflow": "与毫秒级水密几何工具及 Blender 5.3 光追形成互补：结构件、支架与挂载夹具先在浏览器查完干涉和间隙，再导 `STEP` 进 Blender 做物理材质与拆解动画。",
+      "scenario": "快速设计或改版无人机挂载件、相机兔笼与机械支架，边看生长动画边调尺寸，导出即用零穿模。",
+      "verdictDetail": "值得接入技能池，先拿一个支架结构实测改参顺滑度。",
+      "sources": [
+        { "label": "Open3DBuilds GitHub", "url": "https://github.com/limin112/Open3DBuilds" }
+      ]
+    },
+    {
+      "title": "「视频排练转代码」与 `Lemo-Opuscar`（3.3 万星 99 种纯代码短片与 3D 地图解说）",
+      "watchlistTrigger": false,
+      "verdictType": "watch",
+      "verdictLabel": "抽样参考",
+      "details": "技术圈热议两条纯代码出片法：① 先用 `Seedance 2.6` 生 10 秒动作参考视频，再由强推理模型逐帧拆解节奏与形变，最终在 Three.js/WebGL 里纯代码复刻粒子和轨迹（成品零 AI 帧、无闪烁）；② `lemomo-ai/lemo-opuscar`（3.33 万星）将 99 种短片（含千万播放 3D 地图解说）做成 WebGL + FFmpeg 纯代码模版；同期实测 Three.js 11 分钟出 58.8 万面实时互动，Blender 38 分钟出离线渲染。",
+      "workflow": "强化「实时交互与信息图形走 Three.js/HyperFrames、写实物理光追走 Blender Cycles」分工：先用视频模型抽动作参考，再用代码出 4K60 零闪烁科普片。",
+      "scenario": "制作历史地理、器物结构解说或科技播客高频图文短视频，零视频生成单秒费用且文字矢量锐利。",
+      "verdictDetail": "方法论立刻复用，`Lemo-Opuscar` 因缺明确开源许可证（NOASSERTION）仅作样式抽样参考。",
+      "sources": [
+        { "label": "Lemo-Opuscar GitHub", "url": "https://github.com/lemomo-ai/lemo-opuscar" },
+        { "label": "MinLiBuilds 方法论原帖", "url": "https://x.com/MinLiBuilds/status/2136295918106263744" },
+        { "label": "Three.js vs Blender 边界对比", "url": "https://x.com/JamesDa55049936/status/2136265675199172779" }
+      ]
+    },
+    {
+      "title": "官方 `Blender MCP` 插件上架 + 商汤开源 `SenseNova-Decision-4B`（8GB 本地 JSON 瞬判）",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "建议实装插件",
+      "details": "插件市场已上线官方 `Blender`（v1.0.0）插件，直连 Blender Lab MCP 并内置棚拍三点布光/程序化材质模板，强制渲染后看图自检防黑屏穿模；商汤开源 `SenseNova-Decision-4B`（Apache-2.0，256K 上下文，提供 Q8 GGUF），单次前向直出结构化决策、检测框或视频时间戳。",
+      "workflow": "装上官方 Blender 插件后写 `bpy` 场景可直接联动自检；`Decision-4B` 后续可作本机多条长素材粗剪、自动提取起止时间戳的免费前置预处理。",
+      "scenario": "搭建三维产品棚拍初模时减少手工切窗口排错，长视频素材批量入库前先跑本地时间戳打标。",
+      "verdictDetail": "官方 Blender 插件值得立刻安装实跑；`Decision-4B` 先入观察池待长素材粗剪时实测。",
+      "sources": [
+        { "label": "SenseNova-Decision-4B HF", "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B" }
+      ]
+    },
+    {
+      "title": "`HyperFrames v0.10.71 → v0.10.72`（修 `bt2020c` HDR 报错）+ ComfyUI 合入 `RAVU` 超分",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "值得升级",
+      "details": "`HyperFrames v0.10.72` 修复 HDR 素材误标 `bt2020c` 导致整片导出失败的问题（自动兼容 `bt2020nc` 并提示警告）、修复 Safari 播放跳回首帧，并在 `check` 里提前指明拒绝的音效/音量曲线；ComfyUI 主干（#18674 / #18669）将 75KB 轻量保边锐化算法 `RAVU`（LGPL-3.0）纳入标准超分，并将长视频轮询超时延至 4 小时。",
+      "workflow": "升级 `HyperFrames 0.10.72` 可稳接各类来源复杂色彩标签的 HDR10 混剪物料；`RAVU` 适合在 ComfyUI 本地几毫秒内完成轻量保边预放大。",
+      "scenario": "跨设备导出的 HDR 混剪短片避免因色彩标签异常整条崩掉，日常轻量素材放大免开重型扩散模型。",
+      "verdictDetail": "值得立刻升级 `HyperFrames` 至 `0.10.72` 并补入工程护栏。",
+      "sources": [
+        { "label": "HyperFrames v0.10.72", "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.72" },
+        { "label": "HyperFrames v0.10.71", "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.71" },
+        { "label": "ComfyUI RAVU #18674", "url": "https://github.com/Comfy-Org/ComfyUI/commit/42fcf290e5" }
+      ]
+    }
+  ],
+  "editorial": [
+    {
+      "title": "「视频模型当排练场，代码当成片厂」正在省出真正利润",
+      "body": "把生成视频当成低成本动作分镜参考，最终用 Three.js、CadQuery 和 Blender 跑出零闪烁、参数可改的真渲染成片，既吃到了 AI 试错速度，又守住了甲方最看重的精确修改权。"
+    },
+    {
+      "title": "「实时交互」和「物理写实」各归其位，不再拿一把锤子敲所有钉子",
+      "body": "同一把 3D 武器，Three.js 11 分钟出网页互动，Blender 38 分钟出物理光追。做工业交付和科普短视频时，先分清观众要的是「手里能转」还是「眼里震撼」，效率能直接翻倍。"
+    },
+    {
+      "title": "小模型干「打标判断」比硬写长文本更有用",
+      "body": "`SenseNova-Decision-4B` 把 4B 模型直接压缩成 256K 视听时间戳与边界框判断器。工程里最值钱的往往不是会写长篇大论的模型，而是稳定给出精确坐标与时间点的轻量守门员。"
+    }
+  ]
+}
