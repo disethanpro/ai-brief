@@ -232,16 +232,16 @@
       "note": "本机 M4 实测 78.6 万点 `.spz` + `FC100` 空间粒子显影 72 帧通过"
     },
     {
-      "name": "**GPT-6.3 Astra 原生音视频盲审**",
-      "date": "2026-12-12",
+      "name": "**GPT-6.3 Astra 原生音视频盲审 + 防帧间压缩细节护栏**",
+      "date": "2026-12-27",
       "domain": "AI 视频生成与精修",
-      "note": "走 `本地盲审通道` 包月 `$0` 通道实测听出原声换气并抓出 `0.4s` 字幕偏差"
+      "note": "走 `本地盲审通道` 包月 `$0` 通道听原声抓 `0.4s` 字幕偏差；12/27 依据 LMMs-Lab 实证补齐护栏：排查穿模、刻字、腕表走时等微小细节时禁信默认帧对压缩视频，强制直抽 `1:1`（或 `200%–400%`）原尺寸无损 PNG 裁切图送审"
     },
     {
-      "name": "**HyperFrames `0.10.72` + ComfyUI `RAVU` 轻量保边超分**（`bt2020c` HDR 误标兼容 + 音效预检 + `render --background` + 75KB 毫秒级放大）",
-      "date": "2026-12-26",
+      "name": "**HyperFrames `0.10.75` + ComfyUI `RAVU` 轻量保边超分**（长片写盘耗时腰斩 + 修 GSAP `from()` 丢站位 + `bt2020c` HDR 兼容 + `render --background`）",
+      "date": "2026-12-27",
       "domain": "数字人与短视频工具链",
-      "note": "本机从 `0.10.70` 升至 `0.10.72`（`doctorrenderReady: true`），补齐 `bt2020c` HDR 容错与音频预检，同步将 ComfyUI `#18674RAVU` 记入无幻觉轻量保边放大备选"
+      "note": "本机升至 `0.10.75`（`doctor --json` 验证 `renderReady: true`），分段长片收尾写盘由 3 次减为 1 次、修复 GSAP `from()` 元素站位丢失与 Studio 8s 卡顿，延续 `bt2020c` HDR 容错与 ComfyUI `RAVU` 无幻觉轻量保边放大备选"
     },
     {
       "name": "**`TRELLIS.2-Turbo` + `Direct3D-V3-1.1` + `TRELLIS.2-4B-Quantum-MLX`**（全开源 MIT 3D 粗模→400 万面体素精修链路）",
@@ -304,5 +304,5 @@
       "note": "云端高显存 GPU 实测同脸同声 `768×1280 @ 24fps` 209 帧仅推理 `95.74s`（峰值 ，比 `LongCat-1.6` 快 ~10 倍），中途抬右手摊手再放下五指完整、零烧录字幕、原生延迟 `+26.2ms`；小表盘略软且沿用 H3 社区许可，与 `LongCat-1.6 (MIT)` 形成双引擎分工"
     }
   ],
-  "updatedAt": "2026-12-27 08:34 CST"
+  "updatedAt": "2026-12-27 08:54 CST"
 }
