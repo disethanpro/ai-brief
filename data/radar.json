@@ -183,13 +183,6 @@
       "url": "https://arxiv.org/abs/2612.39734"
     },
     {
-      "name": "**`limin112/Open3DBuilds`**（Apache-2.0，Agent 实时参数化 CAD + 浏览器点哪改哪 + 碰撞壁厚自检）",
-      "domain": "3D 资产与物理光追",
-      "note": "装入本机技能池后实测改一次光伏挂架/机械外壳 STEP 导 Blender，验 1.4GB CadQuery 运行时顺滑度",
-      "nextCheck": "2027-01-02",
-      "url": "https://github.com/limin112/Open3DBuilds"
-    },
-    {
       "name": "**`lemomo-ai/lemo-opuscar`**（3.3 万星 99 种纯代码短片流 + 「视频排练转代码」法）",
       "domain": "3D 资产与物理光追",
       "note": "仓库标 `NOASSERTION` 缺明确开源许可；仅抽样拆解「3D 地图解说 + 音画直出脚本」作设计参考，不整包引入",
@@ -219,6 +212,12 @@
     }
   ],
   "adopted": [
+    {
+      "name": "**`limin112/Open3DBuilds`**（Apache-2.0，Agent 实时参数化 CAD + 浏览器点哪改哪 + 碰撞壁厚自检）",
+      "date": "2026-12-27",
+      "domain": "3D 资产与物理光追",
+      "note": "锁定审计提交 `1086cc4c4d` 装入本机技能池并通过无 GPL 自检（`CadQuery 2.8.0` / `OpenCascade` B-Rep 引擎 `selftest ok: true`），与 `sculta` 毫秒级多面体互补，专攻真圆角 `.step` 结构件、多零件碰撞干涉红标与浏览器点选定点改参"
+    },
     {
       "name": "**Google Nano Banana 3**（真 RGBA 透明底 + 分层）",
       "date": "2026-12-09",
@@ -304,5 +303,5 @@
       "note": "云端高显存 GPU 实测同脸同声 `768×1280 @ 24fps` 209 帧仅推理 `95.74s`（峰值 ，比 `LongCat-1.6` 快 ~10 倍），中途抬右手摊手再放下五指完整、零烧录字幕、原生延迟 `+26.2ms`；小表盘略软且沿用 H3 社区许可，与 `LongCat-1.6 (MIT)` 形成双引擎分工"
     }
   ],
-  "updatedAt": "2026-12-27 08:54 CST"
+  "updatedAt": "2026-12-27 09:01 CST"
 }
