@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-27",
+  "headline": "2026-12-27 · GPT-6.3 Astra 视频盲区拆解、MiniMax CrispVAE 提锐与 HyperFrames 0.10.75",
+  "summary": "完成观察池 6 项到期协议与规格复核；重点收录南洋理工 LMMs-Lab 逆向实锤的 GPT-6.3 Astra 视频压缩盲区、H3 系数字人提锐 4.8 倍解码器 CrispVAE、MIT 开源 SUPRA-Tex、HyperFrames 0.10.75 长片提速及小红书个人号 H5 小工具变现入口。",
+  "items": [
+    {
+      "title": "到期复核：`Sand3D` 双许可拆清、`bang-motion` MIT 筛选与四强视频进展",
+      "watchlistTrigger": true,
+      "verdictType": "watch",
+      "verdictLabel": "持续观察",
+      "details": "完成今日 6 项观察池复核：① `Sandflow` 拆清协议：`sand3d` Python/`bpy` 封装库为 Apache-2.0 + 数据集 CC BY 4.0（可商用），仅 `Dust 2B/4B/9B` 模型权重限 CC BY-NC 4.0；② 三款代码视频工具中仅 `bangtutorial/bang-motion`（4,007 星）为 MIT，`OpenChatCut` 为 AGPL-3.0、`onetake` 为非商用 PolyForm；③ `Seedance 2.6 / Kling 4.5 / HappyWan Prime / PixVerse V7` 均已站稳 30–60s 单次生成（如 Kling 4.5 上下文扩至 16K tokens、PixVerse V7 测试版支持 60s 40 镜 100ms 切镜）。",
+      "workflow": "把非商用与 AGPL 工具清晰隔离，保留 `sand3d` 零件语义命名与 `bang-motion` 连贯镜头写法作前端动效与建模语法参考，四强视频待下一条商业 B-roll 同题盲评。",
+      "scenario": "写 Blender 参数化模块或连续镜头动态图形脚本时安全复用 MIT/Apache 经验，避免商用授权踩雷。",
+      "verdictDetail": "持续观察（已更新协议边界并顺延复核日期）。",
+      "sources": [
+        { "label": "bang-motion MIT", "url": "https://github.com/bangtutorial/bang-motion" },
+        { "label": "Sandflow Dust/Sand3D", "url": "https://huggingface.co/Sandflow/dust-research-v1-9b" },
+        { "label": "PixVerse V7 arXiv", "url": "https://arxiv.org/abs/2612.25958" }
+      ]
+    },
+    {
+      "title": "LMMs-Lab 逆向 `GPT-6.3 Astra` 视频压缩机制（贪心配对打包会“看瞎”小细节）",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "建议修盲审流程",
+      "details": "南洋理工团队 LMMs-Lab 通过 223 组可控视频实验（量子位 12/26 报道），拆出 `GPT-6.3 Astra` 的视频压缩采用「相邻两帧贪心配对打包」机制（跨帧不压缩），并实测发现重大盲区：开启压缩时画面中 9 个静态小红点连测三次均答 0 个，显式关闭视频压缩后视力立即恢复、三次全对。",
+      "workflow": "对视频音画自动盲审脚本至关重要：审 8K60 硬件拆解、手表刻度、细丝穿模或高密小字时，不能直接喂默认开启压缩的视频给多模态模型漏检。",
+      "scenario": "给高精产品片或数字人口播做上线前视觉盲审时，强制配合 1:1 裁切静帧拼图（逐帧直抽）或在调用时关闭帧间压缩。",
+      "verdictDetail": "值得立刻吸收进视觉盲审护栏（明确高精质检禁止依赖默认视频压缩流）。",
+      "sources": [
+        { "label": "量子位 LMMs-Lab 逆向解析", "url": "https://www.qbitai.com/2026/12/519541.html" }
+      ]
+    },
+    {
+      "title": "`MiniMax-H3 CrispVAE`（INT8 解码提速 4.8× + 恢复毛孔发丝）+ MIT `SUPRA-Tex` 3D 贴图",
+      "watchlistTrigger": false,
+      "verdictType": "watch",
+      "verdictLabel": "优先实测",
+      "details": "`indhic-ai/MiniMax-H3-CrispVAE`（2.3 万下载，基于 NVIDIA 24 层 `Sol-H3-VAE` 微调，沿用 H3 社区许可）完全兼容 36 层 H3 潜空间：15s 1280×736 视频 INT8 解码仅需 6.02s（比 FP16 快 4.8×），专门补回皮肤毛孔与发丝锐度（注 Comfy 节点为 GPL-3.0，建议纯 PyTorch 调用）；同步 12/26 更新的 `Supra-3D/SUPRA-Tex`（1,125 星 MIT，2.1B + Qwen-2.1 材质适配器）可在单图生成可重打光 PBR 时死死对齐铭文 Logo 不漂移。",
+      "workflow": "若实测与流式因果数字人潜空间兼容，可直接白捡近 5 倍解码提速和清晰肤质；`SUPRA-Tex` 可与 2K 贴图 LoRA 同图对比带刻字相机白模。",
+      "scenario": "解决数字人口播画质发软问题，并提升带铭文、LOGO 的硬件白模贴图准确率。",
+      "verdictDetail": "先观望（已入观察池，安排下轮 GPU 实测优先验清晰度与文字对齐）。",
+      "sources": [
+        { "label": "MiniMax-H3 CrispVAE HF", "url": "https://huggingface.co/indhic-ai/MiniMax-H3-CrispVAE" },
+        { "label": "SUPRA-Tex GitHub (MIT)", "url": "https://github.com/Supra-3D/SUPRA-Tex" },
+        { "label": "SUPRA-Tex HF", "url": "https://huggingface.co/supra3d/supra-tex" }
+      ]
+    },
+    {
+      "title": "`HyperFrames v0.10.73 → v0.10.75` 三连发（长片写盘耗时腰斩 + 修 GSAP `from()` 丢位移）",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "值得升级",
+      "details": "`v0.10.74` 把分段长片最后阶段写盘从 3 次压成 1 次，实测 40s 20 段工程成片尾帧后等待从 98.7s 降到 48.5s（最长卡顿从 33.5s 降到 7.5s），同时修复使用 GSAP `from()` 入场导致元素保存位置丢失的隐形 Bug（#10923）；`v0.10.75` 解决 Studio 首段播完卡 8 秒与外部改文件输入框跳光标；`v0.10.73` 保留裁剪片段的 `#id` CSS 动画。",
+      "workflow": "刚升到 `0.10.72` 后再跟进至 `0.10.75`，直接把最常用的 GSAP `from()` 入场位移坑和长片合成后半程卡盘问题一次清掉。",
+      "scenario": "导出一分钟以上多段混剪动态图形或数字人合片时，末尾封装速度接近翻倍且动效站位零漂移。",
+      "verdictDetail": "值得立刻升级本机至 `0.10.75` 并更新工程文档。",
+      "sources": [
+        { "label": "HyperFrames v0.10.75", "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.75" },
+        { "label": "HyperFrames v0.10.74", "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.74" },
+        { "label": "HyperFrames v0.10.73", "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.73" }
+      ]
+    },
+    {
+      "title": "小红书个人号免邀开放 H5 小工具 CLI + 1+1 Skill 防冲突与规则减法实践",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "拓展变现出口",
+      "details": "多方一线反馈（12/26–27）：① 小红书官方 `@skillbuilder/minitool-cli` / `redapp` 已面向个人号免邀开放，可把离线 H5 互动工具直接挂在笔记底部并配置付费与赞赏（容器自带模型与云存储）；② AI 动效实测「1 个底座 + 1 个进阶 Skill」配装比堆多个 Skill 稳得多；③ 建议定期裁剪 20%–30% 被新模型淘汰的过时约束。",
+      "workflow": "把已经跑通的离线交互相机、三维看图工具或轻量互动小作品打包进小红书笔记挂载付费/赞赏，比纯发开源链接更快形成直接现金流；同时控制单任务加载的 Skill 数量防指令冲突。",
+      "scenario": "将单文件交互摄影相机、三维机械拆解小展台改造后挂上小红书笔记，测试工具付费与赞赏转化率。",
+      "verdictDetail": "变现通路值得立刻复用落地，规则减法记作定期维护动作。",
+      "sources": [
+        { "label": "小红书个人号工具 CLI 实践", "url": "https://x.com/QQTeng/status/2136726584463900892" },
+        { "label": "Harness 减法 6 步指南", "url": "https://x.com/HiTw93/status/2136827637171732903" }
+      ]
+    }
+  ],
+  "editorial": [
+    {
+      "title": "「默认压缩省钱」往往是精密验收的头号漏网之鱼",
+      "body": "LMMs-Lab 用 9 个红点证明，AI 为了省 Token 把两帧打包一压，精密画面里最关键的小瑕疵会直接隐身。花小钱做完 1:1 裁切拼图抽检，比盲目迷信“长视频一次看懂”靠谱得多。"
+    },
+    {
+      "title": "把互动页面挂进交易场，比留作自赏更容易直接变现",
+      "body": "同样是一套 4.48MB 离线网页相机或 3D 拆解互动界面，放在个人主页只能换赞美，做成小工具挂载进高意图的种草内容流就能直接收赞赏和工具费——手艺不变，换个离钱近的货架结果完全不同。"
+    },
+    {
+      "title": "系统变重不是本事，定期砍掉 30% 过期补丁才是",
+      "body": "模型隔两周换一代，半年前为了防蠢写下的长串限制词，今天反而可能把强模型的发挥锁死。好工具箱和好工程一样，每个月都得做减法。"
+    }
+  ]
+}

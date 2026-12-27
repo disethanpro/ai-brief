@@ -10,22 +10,22 @@
     {
       "name": "**字节 `Seedance 2.6`（`3.0` 定档 2027 年初）**",
       "domain": "AI 视频生成与精修",
-      "note": "**[12/20 完成规格比价，待真片实跑拍板]** ComfyUI `#18565` 实为 `720p–4K / 30s`（`30图+10视频+10音频` 超大参考池）；待用同一分镜同 `HappyWan Prime` / `Kling 4.5` / `Flow Omni Flash 1.2` 跑实片盲评后定主备顺序",
-      "nextCheck": "2026-12-27",
+      "note": "**[12/27 复核]**：ComfyUI `#18565` 实为 `720p–4K / 30s`（`30图+10视频+10音频` 超大参考池），`Flash 480p` 已同步上架即梦；待下一次商业短片需求用同一分镜同 `HappyWan Prime` / `Kling 4.5` / `Flow Omni Flash 1.2` 跑实片盲评拍板",
+      "nextCheck": "2027-01-03",
       "url": "https://github.com/Comfy-Org/ComfyUI/commit/05a9c9af3146b32e49de607bde0b268eeb929067"
     },
     {
       "name": "**阿里 `HappyWan Prime`（`45s` + `4K / 4K HDR` + 70 多模态参考）**",
       "domain": "AI 视频生成与精修",
-      "note": "**[12/20 完成规格比价，待真片实跑拍板]** 唯一原生 `4K HDR`（`$0.84/s`，带参考视频 `$0.44/s`）且支持 `45s`；待用同一分镜实测 HDR 动态范围与 `Flow Omni Flash 1.2` 对比后定档",
-      "nextCheck": "2026-12-27",
+      "note": "**[12/27 复核]**：仍为四强中唯一原生 `4K HDR`（`$0.84/s`，带参考视频 `$0.44/s`）且支持 `45s`（ComfyUI `#18669` 已把轮询放宽到 4h）；待同题 HDR 动态范围盲评",
+      "nextCheck": "2027-01-03",
       "url": "https://github.com/Comfy-Org/ComfyUI/commit/35788a336db4f4e7b8f1cc6ce3d90ac851f6346c"
     },
     {
       "name": "**快手 `Kling 4.5 Preview`**（`45s` 单次 + `480p` 草稿转 `1080p`）",
       "domain": "AI 视频生成与精修",
-      "note": "**[12/20 完成规格比价，待真片实跑拍板]** 真 `45s` 且 `480p` 草稿（`~0.11元/s`）转 `1080p`（`~0.57元/s`）最省试错费；待与上两款及 `Flow Omni` 同题实测一致性",
-      "nextCheck": "2026-12-27",
+      "note": "**[12/27 复核]**：确认上下文扩至 16K tokens + `480p` 草稿（`~0.11元/s`）转 `1080p`（`~0.57元/s`）与多语种对口型；待与上两款及 `Flow Omni` 同题实测一致性",
+      "nextCheck": "2027-01-03",
       "url": "https://github.com/Comfy-Org/ComfyUI/commit/61a333b81d5240502f66ec7afe0405385160c12f"
     },
     {
@@ -66,8 +66,8 @@
     {
       "name": "**Sandflow `Dust 9B` / `Sand3D`**（看图写 Blender `bpy` 代码）",
       "domain": "3D 资产与物理光追",
-      "note": "关注是否放开商用许可（当前 `CC BY-NC 4.0`），并抽提 `Sand3D` 开源 `bpy` 零件封装语法",
-      "nextCheck": "2026-12-27",
+      "note": "**[12/27 复核]**：已拆清双许可——`sand3d` 封装库 `Apache-2.0` + 数据 `CC BY 4.0` 可商用，仅 `Dust 2B/4B/9B` 权重为 `CC BY-NC 4.0` 非商用；后续可抽用 `sand3d` 零件语义语法而不碰非商用权重",
+      "nextCheck": "2027-01-10",
       "url": "https://huggingface.co/Sandflow/dust-research-v1-9b"
     },
     {
@@ -99,17 +99,17 @@
       "url": "https://huggingface.co/Comfy-Org/Comfy-Tatami"
     },
     {
-      "name": "**`OpenChatCut` / `onetake` / `bang-motion`**（本地对话多轨剪辑 / 连续一镜到底 / 单 HTML 发布片）",
-      "domain": "AI 质检与 Agent 工程",
-      "note": "跑完 `video-talkcraft` 与 `video-use` 试点后，按需抽测 1 项验证是否优于现有 `HyperFrames` 与剪映草稿流",
-      "nextCheck": "2026-12-27",
-      "url": "https://github.com/0xsline/OpenChatCut"
+      "name": "**`bang-motion` / `OpenChatCut` / `onetake`**（纯代码连贯动效 / 本地对话剪辑 / 一镜到底）",
+      "domain": "数字人与短视频工具链",
+      "note": "**[12/27 复核]**：已核清三者开源协议——仅 `bangtutorial/bang-motion`（4007★）为 `MIT` 可商用；`OpenChatCut`（3820★）为 `AGPL-3.0` 须隔离，`onetake`（5370★）为 `PolyForm Noncommercial` 非商用；仅保留 `bang-motion` 作连贯世界镜头语法参考",
+      "nextCheck": "2027-01-10",
+      "url": "https://github.com/bangtutorial/bang-motion"
     },
     {
-      "name": "**爱诗 `PixVerse V7`（`PixVerse-Omni`）**（90s 原生 2K + 0.1s 级时间戳切镜）",
+      "name": "**爱诗 `PixVerse V7`（`PixVerse-Omni`）**（60–90s 原生 2K + 0.1s 级时间戳切镜）",
       "domain": "AI 视频生成与精修",
-      "note": "并入四强真片同题盲评（对比 `Flow Omni` / `Seedance 2.6` / `Kling 4.5` / `HappyWan Prime`），核验 API 单价与真实物理一致性",
-      "nextCheck": "2026-12-27",
+      "note": "**[12/27 复核]**：测试版实测支持 60s 多达 ~40 镜 100ms 时间戳精准控切与多模态参考；并入四强同题真片盲评队列",
+      "nextCheck": "2027-01-03",
       "url": "https://arxiv.org/abs/2612.25958"
     },
     {
@@ -202,6 +202,20 @@
       "note": "有多条长素材需要自动抽高光起止时间戳时，在本地跑通一次 Q8 GGUF 实测准确率",
       "nextCheck": "2027-01-09",
       "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B"
+    },
+    {
+      "name": "**`MiniMax-H3 CrispVAE`**（ INT8 解码提速 4.8× + 修复皮肤发丝糊感）",
+      "domain": "数字人与短视频工具链",
+      "note": "下轮开 云端 GPU 跑数字人时拿同段 `SenseNova-Realita` latent 测试纯 PyTorch 接 `CrispVAE` 兼容性（避开 GPL-3.0 Comfy 节点）",
+      "nextCheck": "2027-01-05",
+      "url": "https://huggingface.co/indhic-ai/MiniMax-H3-CrispVAE"
+    },
+    {
+      "name": "**MIT 开源 `SUPRA-Tex`**（1125★，2.1B + Qwen-2.1 材质适配，单图字迹零漂移 PBR）",
+      "domain": "3D 资产与物理光追",
+      "note": "与 `GameAsset-Tex-4B` 同用 `GFX100RF` 4.5 万面纯白模在云端 GPU 做一次铭文对齐与金属反光对比",
+      "nextCheck": "2027-01-06",
+      "url": "https://github.com/Supra-3D/SUPRA-Tex"
     }
   ],
   "adopted": [
@@ -224,10 +238,10 @@
       "note": "走 `本地盲审通道` 包月 `$0` 通道实测听出原声换气并抓出 `0.4s` 字幕偏差"
     },
     {
-      "name": "**HyperFrames `0.10.70`**（`render --background` 后台渲染 + HDR 单线程零色偏 + `--gpu --crf 0` 高码率修复 + `check` 多核口播防遮挡）",
-      "date": "2026-12-25",
+      "name": "**HyperFrames `0.10.72` + ComfyUI `RAVU` 轻量保边超分**（`bt2020c` HDR 误标兼容 + 音效预检 + `render --background` + 75KB 毫秒级放大）",
+      "date": "2026-12-26",
       "domain": "数字人与短视频工具链",
-      "note": "本机从 `0.10.67` 升至 `0.10.70`，新增后台脱离终端渲染与 HDR 色彩统一，延续三层无损人前字后合片铁律与外链 `--include-outside-files` 护栏"
+      "note": "本机从 `0.10.70` 升至 `0.10.72`（`doctorrenderReady: true`），补齐 `bt2020c` HDR 容错与音频预检，同步将 ComfyUI `#18674RAVU` 记入无幻觉轻量保边放大备选"
     },
     {
       "name": "**`TRELLIS.2-Turbo` + `Direct3D-V3-1.1` + `TRELLIS.2-4B-Quantum-MLX`**（全开源 MIT 3D 粗模→400 万面体素精修链路）",
@@ -290,5 +304,5 @@
       "note": "云端高显存 GPU 实测同脸同声 `768×1280 @ 24fps` 209 帧仅推理 `95.74s`（峰值 ，比 `LongCat-1.6` 快 ~10 倍），中途抬右手摊手再放下五指完整、零烧录字幕、原生延迟 `+26.2ms`；小表盘略软且沿用 H3 社区许可，与 `LongCat-1.6 (MIT)` 形成双引擎分工"
     }
   ],
-  "updatedAt": "2026-12-26 08:33 CST"
+  "updatedAt": "2026-12-27 08:34 CST"
 }
