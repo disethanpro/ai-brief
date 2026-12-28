@@ -206,6 +206,18 @@
   ],
   "adopted": [
     {
+      "name": "**`3×3` 九宫格单图分镜锁 `30–45s` 长镜稳态直出法**",
+      "date": "2026-12-28",
+      "domain": "AI 视频生成与精修",
+      "note": "先用 `Nano Banana 3` 单图生成 `3×3` 九宫格焊死角色、色温与 9 个连续机位，再配 `Kling 4.5`（16K 上下文）先跑 `480p` 草稿验 45s 节奏后升 `1080p`，将长镜试错成本压回生图与草稿阶段"
+    },
+    {
+      "name": "**`Blender` 低采样测试帧截图自审 + `Shift Left` 烟雾报警器反证门禁**",
+      "date": "2026-12-28",
+      "domain": "3D 资产与物理光追",
+      "note": "禁靠空洞画质词直推云端，强制写死 PBR 物理数值并在本机跑测试帧截图看图挑刺；每次修完脚本/材质错误必须补前置自动检查，并用坏样例反证检查真能报错拦截（杜绝假绿灯）"
+    },
+    {
       "name": "**`limin112/Open3DBuilds`**（Apache-2.0，Agent 实时参数化 CAD + 浏览器点哪改哪 + 碰撞壁厚自检）",
       "date": "2026-12-27",
       "domain": "3D 资产与物理光追",
@@ -314,5 +326,5 @@
       "note": "以 `tree_hash` + `policy_digest` 硬封签配合 `sandbox-exec` 内核级禁写，并发调度内置 Gemini Neon、内置 Claude Opus 5.5 与 Codex GPT-6.3-Astra 做零上下文盲审，已在 `拆开现实.html`（`PASS_ALL`）与 `douyin-erq01` 上实测落盘"
     }
   ],
-  "updatedAt": "2026-12-28 09:21 CST"
+  "updatedAt": "2026-12-28 11:08 CST"
 }
