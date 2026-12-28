@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-28",
+  "headline": "2026-12-28 · 九宫格锁 Kling 45s 长镜、Blender 测试帧视觉闭环与 HyperFrames 0.10.79",
+  "summary": "完成观察池 3 项到期核验；重点拆解「3×3 九宫格单图锁 Kling 45 秒多参考不漂移」、Blender 测试帧截图自审+Shift Left 烟雾报警器铁律、H3 快动作去拉丝 LoRA 与 HY-World 3 开源实况，以及 HyperFrames v0.10.79 与 HorizonKV。",
+  "items": [
+    {
+      "title": "到期复核：`RabbitVis`（对比 `Ideogram 4.6 Layerize`）/ `LTX Layout` / `Apple FLiTo` + ComfyUI PyTorch Lanczos",
+      "watchlistTrigger": true,
+      "verdictType": "watch",
+      "verdictLabel": "持续观察",
+      "details": "完成今日 3 项观察池到期核查：① 兔展 `UniWorld-V3` 年底未见公开权重，而 `Ideogram 4.6 Layerize` 已可 37 秒拆 20–120 层，加上本机已用 `Unlimited-SVG-MLX` 替代昨日淘汰的 `Qwen-SVG`，不必死等期货；② `LTX-2.5 Layout-to-Render`（4.05 万下载）与 `Apple FLiTo`（新增 ICLR 2027 链接，仍非商用）待灰模/M4 实测；③ 同步确认 `ComfyUI` 12/27 合入 `#18696`，将 Lanczos 缩放由 Pillow CPU 切回 PyTorch 张量加速。",
+      "workflow": "不再干等未开源项目，平面拆层优先走现有透明底分层引擎与开源 `Qwen-Image-Layered`，`ComfyUI` 缩放与 `RAVU` 并联减少 CPU↔GPU 搬运。",
+      "scenario": "海报/分镜拆层与灰模试镜前期选型时，避开无权重期货，直接调用已有稳定工具链。",
+      "verdictDetail": "持续观察（已更新 3 项核查结论与下次复查日期，`RabbitVis` 进入 7 天归档倒计时）。",
+      "sources": [
+        { "label": "LTX Layout-to-Render HF", "url": "https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Layout-To-Render" },
+        { "label": "Apple FLiTo GitHub", "url": "https://github.com/apple-aiml-research/ml-flito" },
+        { "label": "ComfyUI PyTorch Lanczos #18696", "url": "https://github.com/Comfy-Org/ComfyUI/commit/3640a9f" }
+      ]
+    },
+    {
+      "title": "「`3×3` 九宫格分镜板」解锁 `Kling 4.5` 单次 `45s` 多参考图不漂移",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "值得吸收技法",
+      "details": "X 实测拆解了一套低成本控场技巧：先用生图模型生成一张包含 9 个关键机位/景别的 `3×3` 九宫格分镜板，再结合 `Kling 4.5 Preview` 的 `16K tokens` 超长上下文与 `45 秒` 单次上限，按格顺序编写运镜提示词一次直出（480p 草稿约 ¥0.11/s、1080p 约 ¥0.57/s），显著降低多段拼接导致的人脸与光影漂移。",
+      "workflow": "把原本容易抽卡跑偏的 30–45 秒叙事长镜收拢成「单张九宫格锁画风 → 480p 低价草稿验节奏 → 1080p 定稿」，无需反复拼多段视频。",
+      "scenario": "制作器物科普故事、商业品牌剧情短片等需要连续 30–45 秒多机位切换而不换装变脸的 B-roll。",
+      "verdictDetail": "值得立刻将「九宫格单图锁多机位参考法」吸收进视频生成路线（配合 480p 草稿先验节奏）。",
+      "sources": [
+        { "label": "X 九宫格 Kling 45s 拆解", "url": "https://x.com/MinLiBuilds/status/2137121659840819313" }
+      ]
+    },
+    {
+      "title": "AI `Blender`「测试帧截图自审闭环」+ Agent 纠错「左移（Shift Left）」烟雾报警器法",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "值得立刻吸收",
+      "details": "12/28 两项一线工程总结形成互补：① 用前沿模型写 `Blender` 代码做出“塑料感”还是“3A 质感”，差别不在写“电影级大作”，而在写死 PBR 粗糙度/金属物理参数并强跑「渲染测试帧 → 截图自审 → 定位穿模/发飘 → 改代码重渲」闭环；② Agent 纠错「左移（Shift Left）」铁律要求每次改错必须补一道前置自动检查，并**故意撤掉修复测一次，确认检查真的会报警**，杜绝“永远通过的假检查”。",
+      "workflow": "结合官方 `Blender` 视图自检插件与 1:1 防压缩裁切质检：任何三维初模与剪辑规则改动，都在进云端高采样前先在本机用坏样例“试响报警器”。",
+      "scenario": "搭建硬件拆解初模、仿真场景或交付工程脚本时，提前拦住塑料质感、穿模和漏检的脚本回归。",
+      "verdictDetail": "值得立刻吸收进审片与三维工程门禁（零成本、直接省云端算力并防返工）。",
+      "sources": [
+        { "label": "Blender 视觉自审闭环", "url": "https://x.com/Jackmudr/status/2137002525484028022" },
+        { "label": "Agent Shift Left 烟雾报警器", "url": "https://x.com/dotey/status/2137109582929449404" }
+      ]
+    },
+    {
+      "title": "`MiniMax-H3` 去快动作梳齿补丁 `LMS v1.0 Repair` + `HY-World 3` 开源实况核验",
+      "watchlistTrigger": false,
+      "verdictType": "watch",
+      "verdictLabel": "先观望",
+      "details": "核验 HF `Alissonerdx/Minimax-H3-ComfyUI`（33.2 万下载，12/26 更新）：其中的 **`LMS v1.0 Repair`**（含保色替代版）专治 H3 模型在高速挥手、衣摆甩动时发丝和轮廓碎成“梳齿状拉丝”的瑕疵，同仓另有 395MB `Motion Transfer v2.0`；同步核查论文大热的腾讯 **`HY-World 3`**（`arXiv:2612.34622`，8K 全景→3DGS→代码 Agent 拆物体进 Blender），其 GitHub 仓库当前仍为 404，尚未正式开源权重。",
+      "workflow": "下轮在云端 GPU 实测数字人快手势切镜时，可将 `LMS v1.0 Repair` 与 `CrispVAE` 同批对比；`HY-World 3` 暂按未开源期货处理，不打断现有本机 3DGS 链路。",
+      "scenario": "解决数字人口播抬手、快速转身或复杂织物运动时的边缘拉丝碎斑问题。",
+      "verdictDetail": "先观望（`LMS v1.0 Repair` 记入数字人下轮同卡实测清单；`HY-World 3` 等官方放权重再看）。",
+      "sources": [
+        { "label": "MiniMax-H3 LMS Repair", "url": "https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/blob/main/docs/lms-repair.md" },
+        { "label": "HY-World 3 arXiv", "url": "https://arxiv.org/abs/2612.34622" }
+      ]
+    },
+    {
+      "title": "`HyperFrames v0.10.76–0.10.79` 连发 4 版（修多视频崩溃 + `visibleDuring` 守门）& `HorizonKV`",
+      "watchlistTrigger": false,
+      "verdictType": "watch",
+      "verdictLabel": "等已知 Bug 修复",
+      "details": "`HyperFrames` 12/27 连发 4 版至 `v0.10.79`：修复了 `0.10.61–0.10.75` 在多视频工程吃紧内存时 `check` 报 `detached Frame` 崩溃的问题（`#11052`），新增 `*.motion.json` 中的 `visibleDuring` 元素全程可见性断言、复用浏览器使 `check/snapshot` 约提速一半，但官方列出已知问题 `#11059`（从无声间隙起剪时下段声音可能提前抢跑）；另 MIT 开源 `ashhart/HKV`（`HorizonKV v0.5.4`，691★）可在 Mac M4 把百万上下文 KV 显存从 `25.00 GiB` 压至 `51.83 MiB`。",
+      "workflow": "当前生产环境稳守 `0.10.75` 暂不盲升 `0.10.79`（避开 `#11059` 静音起剪抢跑坑）；若近期多视频工程触发 `detached Frame` 报错再按需切入。`HorizonKV` 记作端侧长文本备用。",
+      "scenario": "一分钟以上多段合成加 `visibleDuring` 防字标闪失，及后续本地跑百万字长素材剧本检索。",
+      "verdictDetail": "先观望一两日（待 `#11059` 音频抢跑修复合入后再升级 `HyperFrames`）。",
+      "sources": [
+        { "label": "HyperFrames v0.10.79", "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.79" },
+        { "label": "HyperFrames v0.10.77", "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.77" },
+        { "label": "HorizonKV GitHub (MIT)", "url": "https://github.com/ashhart/HKV" }
+      ]
+    }
+  ],
+  "editorial": [
+    {
+      "title": "「假绿灯」比报错更危险，好护栏必须先拿坏样例试响警报",
+      "body": "不管是改 Blender 材质还是写剪辑校验脚本，最怕写出一条永远通过却什么都拦不住的检查。真正可靠的门禁，改完一定要故意把 Bug 放回去测一次——能准时响铃，才算真正上岗。"
+    },
+    {
+      "title": "一张九宫格，本质是把「导演分镜权」从模型手里抢回来",
+      "body": "长镜头直接丢给视频模型往往越往后越跑偏，把 9 个关键机位先收进同一张图，等于先画好分镜墙再开拍，既稳住人物和色调，又把昂贵的试错压缩到几毛钱的生图阶段。"
+    },
+    {
+      "title": "论文再炫，先看仓库在不在、已知问题写了几条",
+      "body": "一边是还没放权重的世界模型论文，一边是连发四版还坦诚标出音频已知缺陷的工具。一线干活只认两件事：今天能不能跑通，以及踩坑边界写没写明白。"
+    }
+  ]
+}

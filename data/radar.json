@@ -1,13 +1,6 @@
 {
   "watching": [
     {
-      "name": "**阿里 `Qwen-SVG`**（单 SVG 编码图像/动效/书法/声波）",
-      "domain": "数字人与短视频工具链",
-      "note": "**[12/21 复查仍仅论文与 README]** `QwenLM/Qwen-SVG` 仍未放出推理权重或可用 API，继续等待开源代码/权重",
-      "nextCheck": "2026-12-28",
-      "url": "https://github.com/QwenLM/Qwen-SVG"
-    },
-    {
       "name": "**字节 `Seedance 2.6`（`3.0` 定档 2027 年初）**",
       "domain": "AI 视频生成与精修",
       "note": "**[12/27 复核]**：ComfyUI `#18565` 实为 `720p–4K / 30s`（`30图+10视频+10音频` 超大参考池），`Flash 480p` 已同步上架即梦；待下一次商业短片需求用同一分镜同 `HappyWan Prime` / `Kling 4.5` / `Flow Omni Flash 1.2` 跑实片盲评拍板",
@@ -17,7 +10,7 @@
     {
       "name": "**阿里 `HappyWan Prime`（`45s` + `4K / 4K HDR` + 70 多模态参考）**",
       "domain": "AI 视频生成与精修",
-      "note": "**[12/27 复核]**：仍为四强中唯一原生 `4K HDR`（`$0.84/s`，带参考视频 `$0.44/s`）且支持 `45s`（ComfyUI `#18669` 已把轮询放宽到 4h）；待同题 HDR 动态范围盲评",
+      "note": "**[12/27 复核]**：仍为四强中唯一原生 `4K HDR`（`$0.84/s`）且支持 `45s`（ComfyUI `#18669` 已把轮询放宽到 4h）；注意带参考视频时输出单价虽为 `$0.44/s`，但输入参考视频与输出时长双向计费，长参考片须先裁片段防账单倒挂",
       "nextCheck": "2027-01-03",
       "url": "https://github.com/Comfy-Org/ComfyUI/commit/35788a336db4f4e7b8f1cc6ce3d90ac851f6346c"
     },
@@ -36,20 +29,6 @@
       "url": "https://jimeng.jianying.com"
     },
     {
-      "name": "**OpenAI `Skydive`**（macOS 10× 实时语音/视觉操控电脑）",
-      "domain": "AI 视听工程",
-      "note": "**[12/23 核验：已推 Mac（需 macOS 26+）及 Plus 假日试用到 1/2/2027]** Pro/Business Premium 已开放，Plus 限时体验至 1 月 2 日；不强求为它升 Pro 100 或升级系统，待稳定下放全量常规档或实测剪映操作准确率",
-      "nextCheck": "2027-01-03",
-      "url": "https://openai.com/index/meet-skydive"
-    },
-    {
-      "name": "**Google `Gemini` Mac 免费桌面操控**（隔离后台虚拟屏）",
-      "domain": "AI 视听工程",
-      "note": "**[12/23 核验：仍限美/日/韩/印个人英文账号]** 官方虽已对个人免费，但地区限制未解（12/16 本机实测切英文仍未出入口）；继续等扩区后复查",
-      "nextCheck": "2026-12-30",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free"
-    },
-    {
       "name": "**阿里 `HappyOyster 1.5`**（1s 实时文本控画面 + 3min 720p 世界模型）",
       "domain": "AI 视听工程",
       "note": "**[12/26 复核]**：已上线阿里云百炼（`happyoyster-1.5-adventure`，开世界 `¥0.05`、480p `¥0.2/s`、720p `¥0.3/s`，支持 1s 控画面与 10min 连续生成），但最高仍封顶 720p/24fps；继续等升至 1080p 再作正式 B-roll",
@@ -64,24 +43,17 @@
       "url": "https://github.com/Comfy-Org/ComfyUI/commit/4cd0211e433881c7b939b136c1286b103988e991"
     },
     {
-      "name": "**Sandflow `Dust 9B` / `Sand3D`**（看图写 Blender `bpy` 代码）",
-      "domain": "3D 资产与物理光追",
-      "note": "**[12/27 复核]**：已拆清双许可——`sand3d` 封装库 `Apache-2.0` + 数据 `CC BY 4.0` 可商用，仅 `Dust 2B/4B/9B` 权重为 `CC BY-NC 4.0` 非商用；后续可抽用 `sand3d` 零件语义语法而不碰非商用权重",
-      "nextCheck": "2027-01-10",
-      "url": "https://huggingface.co/Sandflow/dust-research-v1-9b"
-    },
-    {
       "name": "**`LTX Layout-to-Render` & `AlphaGen`**（ComfyUI 节点 / 开源 IC-LoRA）",
       "domain": "AI 视听工程",
-      "note": "**[12/22 查清开源免费 + 云端单价]** 已开源 `Lightricks/LTX-2.5-22b-IC-LoRA-Layout-To-Render` 可走 云端 GPU 免费自跑；Comfy 云节点单价实查 `Layout-to-Render` 1080p 约 `$0.20/s`、`AlphaGen` 1080p 约 `$0.10/s`；待用 Blender 10s 灰模拍屏跑一次实测",
-      "nextCheck": "2026-12-28",
+      "note": "**[12/28 复核]** HF 权重 4.05 万下载（`272` Likes），Comfy 云端约 `$0.10–$0.20/s` 或 云端 GPU 免费自跑；待下次用 Blender 10s 灰模拍屏实测后定档",
+      "nextCheck": "2027-01-04",
       "url": "https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Layout-To-Render"
     },
     {
       "name": "**兔展 `RabbitVis`（`UniWorld-Design`）**（中文海报 122 层拆图 + 真文字 PSD）",
       "domain": "数字人与短视频工具链",
-      "note": "对比现用 `Nano Banana 3` 做一次高密度中文商业图拆层备选建档（待 12 月底 `UniWorld-V3` 发布）",
-      "nextCheck": "2026-12-28",
+      "note": "**[12/28 复核]** 12 月底未见公开 `UniWorld-V3` 权重或开源仓库；同期 `Ideogram 4.6 Layerize`（20–120 层）与开源 `Qwen-Image-Layered` 已在位，再观 7 天无开源即归档淘汰",
+      "nextCheck": "2027-01-04",
       "url": "https://www.qbitai.com/2026/12/517585.html"
     },
     {
@@ -99,24 +71,24 @@
       "url": "https://huggingface.co/Comfy-Org/Comfy-Tatami"
     },
     {
-      "name": "**`bang-motion` / `OpenChatCut` / `onetake`**（纯代码连贯动效 / 本地对话剪辑 / 一镜到底）",
+      "name": "**`bangtutorial/bang-motion`**（MIT 纯代码连贯世界镜头语法）",
       "domain": "数字人与短视频工具链",
-      "note": "**[12/27 复核]**：已核清三者开源协议——仅 `bangtutorial/bang-motion`（4007★）为 `MIT` 可商用；`OpenChatCut`（3820★）为 `AGPL-3.0` 须隔离，`onetake`（5370★）为 `PolyForm Noncommercial` 非商用；仅保留 `bang-motion` 作连贯世界镜头语法参考",
+      "note": "**[12/27 复核]**：4007 星 `MIT` 可商用（同批 `OpenChatCut` 与 `onetake` 因协议限制已归档淘汰）；保留其单画布跨尺度连续空间转场语法作 `HyperFrames` 镜头衔接参考",
       "nextCheck": "2027-01-10",
       "url": "https://github.com/bangtutorial/bang-motion"
     },
     {
-      "name": "**爱诗 `PixVerse V7`（`PixVerse-Omni`）**（60–90s 原生 2K + 0.1s 级时间戳切镜）",
+      "name": "**爱诗 `PixVerse V7`（`PixVerse-Omni`）**（60s 原生高清 + 0.1s 级时间戳切镜）",
       "domain": "AI 视频生成与精修",
-      "note": "**[12/27 复核]**：测试版实测支持 60s 多达 ~40 镜 100ms 时间戳精准控切与多模态参考；并入四强同题真片盲评队列",
+      "note": "**[12/27 复核]**：ComfyUI `v0.49.1+` 官方节点实查 `1080p$0.142/s`、`720p$0.078/s`，单次最高 `60s`、`0.1s` 时间戳多镜精准控切并支持多模态参考池；并入四强同题真片盲评队列",
       "nextCheck": "2027-01-03",
       "url": "https://arxiv.org/abs/2612.25958"
     },
     {
       "name": "**Apple `FLiTo`**（Mac MLX 3.2s / 1 步图生 3D 高斯 + PBR 网格）",
       "domain": "3DGS × 物理光追",
-      "note": "限 `apple-amlr` 非商用研究许可；待在本机 M4 实测 `flito_1step` 显存占用与吐出高斯 `.ply` 进 Blender 5.3 的可用度",
-      "nextCheck": "2026-12-28",
+      "note": "**[12/28 复核]** 12/21 新增 ICLR 2027 论文链接，仍限 `apple-amlr` 非商用研究许可；待在本机 M4 实测 `flito_1step` 显存占用与 `.ply` 进 Blender 5.3 可用度",
+      "nextCheck": "2027-01-04",
       "url": "https://github.com/apple-aiml-research/ml-flito"
     },
     {
@@ -209,6 +181,27 @@
       "note": "与 `GameAsset-Tex-4B` 同用 `GFX100RF` 4.5 万面纯白模在云端 GPU 做一次铭文对齐与金属反光对比",
       "nextCheck": "2027-01-06",
       "url": "https://github.com/Supra-3D/SUPRA-Tex"
+    },
+    {
+      "name": "**`SPZ v4` 双栖高斯管线（`nianticlabs/spz` + `Spark 2.0` 流式 LoD）**",
+      "domain": "3DGS × 物理光追",
+      "note": "跟踪 `spz v4` 开源 WASM 解码器与 `Spark 2.0` WebGL2 流式 LoD 正式发版，实测同一份 `.spz` 同时进 Blender 5.3 光追与 B 端离线 HTML 的体积与帧率",
+      "nextCheck": "2026-12-31",
+      "url": "https://github.com/nianticlabs/spz"
+    },
+    {
+      "name": "**`Alissonerdx` MiniMax-H3 `LMS v1.0 Repair` & 腾讯 `HY-World 3`**（去快动作拉丝 LoRA / 8K 全景→3DGS→Blender）",
+      "domain": "3DGS × 物理光追",
+      "note": "`LMS v1.0 Repair`（33.2 万下载，12/26 更新）下轮开 云端 GPU 跑数字人时与 `CrispVAE` 同卡对照快速手势去梳齿效果；`HY-World 3`（`arXiv:2612.34622`）GitHub 仓仍为 404，待官方实际开源权重后评估",
+      "nextCheck": "2027-01-05",
+      "url": "https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/blob/main/docs/lms-repair.md"
+    },
+    {
+      "name": "**`HyperFrames v0.10.76–0.10.79` & `HorizonKV v0.5.4`**（修 `detached Frame` + `visibleDuring` 守门 / Mac 百万上下文 52MB KV）",
+      "domain": "数字人与短视频工具链",
+      "note": "`HyperFrames 0.10.79` 已修多视频 `check` 断帧崩溃（`#11052`）并加 `visibleDuring`，但自带已知 Bug `#11059`（静音起点剪辑可能提前播下段音），等修完再升；`HorizonKV`（MIT，691★）留作后续 M4 百万上下文备用",
+      "nextCheck": "2026-12-31",
+      "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.79"
     }
   ],
   "adopted": [
@@ -301,7 +294,25 @@
       "date": "2026-12-21",
       "domain": "数字人与短视频工具链",
       "note": "云端高显存 GPU 实测同脸同声 `768×1280 @ 24fps` 209 帧仅推理 `95.74s`（峰值 ，比 `LongCat-1.6` 快 ~10 倍），中途抬右手摊手再放下五指完整、零烧录字幕、原生延迟 `+26.2ms`；小表盘略软且沿用 H3 社区许可，与 `LongCat-1.6 (MIT)` 形成双引擎分工"
+    },
+    {
+      "name": "**`Unlimited-SVG`（`Xylolabs/Unlimited-SVG-MLX-8bit` 本机 M4 矢量生成 + 抖音 `Path2D` 双轨链）**",
+      "date": "2026-12-27",
+      "domain": "AI 质检与 Agent 工程",
+      "note": "本机 M4 16GB 实测峰值内存 `5.76–6.33 GB`（`52.7 tok/s`， 零云端开销），机械花车与镜头光学剖面一次直出 `2.12–6.61 KB` 语义 `<g>` 分层矢量，并自动抽取组继承样式转为抖音小站零 DOM `Canvas Path2D` 数据流"
+    },
+    {
+      "name": "**`Kinetic Darkroom` 离线三维实时纵剖与 `XBF` 运动学三层爆炸母机（融合 MIT `xbfKinematics` + `explodedView` + `sculta 0.4.7`）**",
+      "date": "2026-12-27",
+      "domain": "3D 资产与物理光追",
+      "note": "零 WASM、零 LGPL、零外链：`FC100` 官方 25 模块 75 万面 STEP 单文件 HTML 离线 `file://` 首屏 `258ms`（挂载钩精确下放 `-850mm`）；《天工开物·龙骨水车》8 件水密装配体（`WT=ok NM=0`）`localClippingEnabled` 实时纵剖 + `HyperFrames1080p60` 自然物理曝光样片一次跑通"
+    },
+    {
+      "name": "**`qr-blind-gate` 提交树封签与三模型零上下文只读盲审门禁**",
+      "date": "2026-12-27",
+      "domain": "AI 质检与 Agent 工程",
+      "note": "以 `tree_hash` + `policy_digest` 硬封签配合 `sandbox-exec` 内核级禁写，并发调度内置 Gemini Neon、内置 Claude Opus 5.5 与 Codex GPT-6.3-Astra 做零上下文盲审，已在 `拆开现实.html`（`PASS_ALL`）与 `douyin-erq01` 上实测落盘"
     }
   ],
-  "updatedAt": "2026-12-27 09:01 CST"
+  "updatedAt": "2026-12-28 09:21 CST"
 }
