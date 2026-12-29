@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-29",
+  "headline": "2026-12-29 · 腾讯 Hy3D 拆件与四边面重拓扑、快乐虾米 2.0 及 Agent 媒介与 Token 实证边界",
+  "summary": "完成观察池 2 项到期核验，重点解读 ComfyUI 12/28 新合入的腾讯 Hy3D 部件拆解与 Polygen 3.0、百炼 HappyShrimp 2.0 局部改歌 API、代码直出 vs MCP 控 GUI 媒介边界，以及破除冗余思考清单增耗 70% Token 的实证数据。",
+  "items": [
+    {
+      "title": "到期复核：`即梦桌面端` & `Topaz Starlight` + ComfyUI 新合入 `Hy3D: 3D Part` 与 `Polygen Mesh 3.0`",
+      "watchlistTrigger": true,
+      "verdictType": "watch",
+      "verdictLabel": "持续观察",
+      "details": "完成 12/29 到期复核（`即梦 Mac 端`与 `Topaz Starlight` 轮询 4h 已就绪，待下轮真实工程顺带实测）；重点捕捉 `ComfyUI` 12/28 最新主干提交 `#18660`：① 给腾讯 `Hy3D: 3D Part` 补齐客户端 `LSEG` 拆包逻辑，可直接把整块 AI 3D 网格拆成 `part_0 / part_1` 多组件写进单个 `.glb`；② 新增 `Polygen Mesh 3.0` 节点，支持按 `100–60,000` 目标面数、四边面主导拓扑（Flash 版最快 ~15 秒）重构混乱三角面。",
+      "workflow": "弥补开源 体素精修链产出“一整块粘连高模”的拆件短板；遇到复杂 AI 白模须分件上材质或绑定时，可测试过一遍 `3D Part` + `Polygen 3.0` 再导回 Blender 换物理光学材质。",
+      "scenario": "非核心英雄件或复杂机械道具白模快速分件与四边面低模洗白。",
+      "verdictDetail": "先观望（已顺延两项到期复查，并将 `Hy3D 3D Part + Polygen 3.0` 记入观察池待同图实测面数锐度与成本）。",
+      "sources": [
+        { "label": "ComfyUI Hy3D #18660", "url": "https://github.com/Comfy-Org/ComfyUI/commit/f0c5e28" },
+        { "label": "ComfyUI 轮询修复 #18669", "url": "https://github.com/Comfy-Org/ComfyUI/commit/9d14e33" }
+      ]
+    },
+    {
+      "title": "阿里 `HappyShrimp（快乐虾米）2.0` 发布：10 分钟长曲 + 自然语言局部改歌（百炼 ¥0.2/首且可关水印）",
+      "watchlistTrigger": false,
+      "verdictType": "watch",
+      "verdictLabel": "备选实测",
+      "details": "阿里于 12 月底发布 `HappyShrimp 2.0` 并上架阿里云百炼 API：支持单次生成 10 分钟长曲、用自然语言做局部精准编辑（只改指定秒数或歌词，其余段落不动）、最多 3 段参考音频分工控制（人声/旋律/配器）及双音色口音模仿。实查百炼接口计费为无参考 `¥0.2/首`、带 1–3 条参考 `¥0.4/首`（10 秒到 10 分钟同价），并支持传参 `enable_aigc_watermark: false` 关闭尾部 AI 语音水印（商用参考音频须先获权利人授权）。",
+      "workflow": "现有本地免费开源 `ACE Music` 负责纯无水印 8K60 光追长器乐，`Lyria 4` 负责分轨重编；`HappyShrimp 2.0` 正好补上低成本中文带唱词片头曲与局部返工改词短板。",
+      "scenario": "抖音短剧主题曲、历史科普带词插曲、商业宣传片头需要只改某一句歌词而不毁整首配乐时按首低价调用。",
+      "verdictDetail": "先观望（已记入声音工程备选观察池，遇到带唱词配乐或局部改歌刚需时再开百炼实测人声自然度）。",
+      "sources": [
+        { "label": "HappyShrimp 2.0 介绍", "url": "https://www.sohu.com/a/843699848_121956424" },
+        { "label": "阿里云百炼接口说明", "url": "https://help.aliyun.com/zh/model-studio/getting-started/models" }
+      ]
+    },
+    {
+      "title": "3D/视频 Agent 媒介边界：`Blender Python / CLI` 胜于 MCP 控 GUI + Chrome `HTML-in-Canvas` 动向",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "值得吸收定则",
+      "details": "12/29 两项工程讨论划清技术选型界线：① 针对影视行业用 MCP 驱动 AE/Blender 引发的讨论，一线实证把 Agent 控片拆为三档——看屏找按钮（Computer Use）最慢；MCP 调软件界面虽省去识图，但产物仍锁在人类工程文件里让 Agent 看不见物理结构；直接写 `Blender bpy` / WebGL / `HyperFrames` 代码与 CLI 才是能让 Agent 掌控几何拓扑、时间码和像素验收的正路；② Chrome 团队公布 `HTML-in-Canvas` 与 `WebMCP` 方向，后续可直接在 3D 画布中原生渲染可交互 DOM。",
+      "workflow": "坚定当前「纯代码物理光追 + 参数化 CAD + HTML/CSS 合成」路线，不花时间折腾脆弱的 GUI 点按钮脚本；后续单文件交互 3D 展台可持续关注 `HTML-in-Canvas` 简化界面叠加。",
+      "scenario": "规划三维拆解大片、交互网页相机与自动化动效引擎时的架构选型定海神针。",
+      "verdictDetail": "工程路线总则值得立刻写入工作规范（优先 CLI/API 代码编排，MCP 仅作已开放软件接口补位）；浏览器新接口先观望正式稳定。",
+      "sources": [
+        { "label": "Agent 视频创作媒介边界", "url": "https://x.com/dotey/status/2137618016510570693" },
+        { "label": "Chromium WebMCP 与 Canvas", "url": "https://x.com/ChromiumDev/status/2137609758634832359" }
+      ]
+    },
+    {
+      "title": "Agent 实证防呆：强迫吐「未明说决策清单」多耗 70% Token 却不提画质 + 长上下文防遗忘铁律",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "值得立刻吸收",
+      "details": "12/29 两组对照数据揭开提示词虚耗真相：① 用旗舰推理模型跑 8 次 A/B 对照实测「强迫 AI 输出长串设计取舍清单（反 Slop Prompt）」，结果显示成片质量并无明显提升，列出的 133 个备选仅约两成真正出现在思考链（其余多为事后凑数），却带来思考 Token `+70%`、费用 `+36%`、耗时 `+14%`；② 生产观察同时证实，上下文变长后 Agent 会自动无视冗长规则手册，必须用「短原则 + 明确硬证据门槛」与共享同一套标准的独立审查员来兜底。",
+      "workflow": "直接给视觉提示词和审片流程做减法——严禁强迫大模型写冗长自我辩护菜单浪费额度，坚持用确定性物理参数、本地脚本门禁与盲审截图验证真实结果。",
+      "scenario": "编写长周期 3D 建模脚本、多段剪辑流水线与盲审提示词模板时省掉 36%–70% 无效推理开销。",
+      "verdictDetail": "值得立刻吸收进工作规范（禁用假装反思的长清单套话，坚持短原则配硬脚本卡控）。",
+      "sources": [
+        { "label": "反 Slop Prompt 8 次实测", "url": "https://x.com/dotey/status/2137437601707487394" },
+        { "label": "生产级 Skill 与验证门槛", "url": "https://x.com/muratcan/status/2137663635300499768" }
+      ]
+    },
+    {
+      "title": "`HyperFrames v0.10.80` 脚本兼容性预警 + `Bloodshot 0.1.0` 与 `Kanadeus` 代码影视新苗头",
+      "watchlistTrigger": false,
+      "verdictType": "watch",
+      "verdictLabel": "先观望",
+      "details": "① `HyperFrames` 12/28 发布 `v0.10.80`，为并发渲染默认输出名追加随机后缀（依赖默认固定文件名的脚本须改显式传 `--output`）并提高 macOS `--gpu` 编码码率，但已知问题 `#11059`（从无声间隙起剪时下段音可能抢跑）仍未合并修复；② OpenCode 团队开源 `anomalyco/bloodshot`（5,931★ MIT，标 `0.1.0` 早鸟版且无向后兼容保证，可把 3D/光追/剪辑/混音编译成 ~5MB 确定性二进制片场），另有 `Linaqruf/kanadeus`（59★ Apache-2.0，单张插画分层配帧级批注重拍）。",
+      "workflow": "`HyperFrames` 当前稳守 `0.10.75` 等 `#11059` 修完再升，同时把脚本 `--output` 显式传参列为前置规范；`Bloodshot` 与 `Kanadeus` 先在观察池留档，需要做 2D 历史插画逐帧批注动效时再抽检。",
+      "scenario": "避免盲追 `0.10.80` 导致批处理导出路径失效及音频抢跑，并持续跟踪单插画帧批注新交互。",
+      "verdictDetail": "先观望（全部记入观察池，当前不替主力 `HyperFrames 0.10.75` 与 `Open3DBuilds`）。",
+      "sources": [
+        { "label": "HyperFrames v0.10.80", "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.80" },
+        { "label": "Bloodshot GitHub (MIT)", "url": "https://github.com/anomalyco/bloodshot" },
+        { "label": "Kanadeus GitHub (Apache-2.0)", "url": "https://github.com/Linaqruf/kanadeus" }
+      ]
+    }
+  ],
+  "editorial": [
+    {
+      "title": "「少写点假装思考的菜单，多留几条会响的尺子」",
+      "body": "8 次对照实验证明，逼着模型一口气编 133 个设计备选，八成只是写完之后顺手补上去的台词，白烧七成思考 Token 却没让画面多一分质感。真正省钱又提质的办法永远只有两条：短原则和硬卡尺。"
+    },
+    {
+      "title": "工具越能直接写代码，AI 的手才越不会隔着手套摸老虎",
+      "body": "让 Agent 去点 AE 按钮或找界面菜单，就像隔着厚手套做精密雕刻；直接写坐标、几何和帧率代码，模型才能真正看见自己改了什么，做一次错就能立刻对齐源码修一次。"
+    },
+    {
+      "title": "按首两毛钱的局部改歌，核心不是便宜，而是终于不用整锅倒掉",
+      "body": "AI 配乐最折磨人的从来不是贵，而是十句里九句都对、只差最后两秒拍子歪了却只能整首重抽。把修改粒度从“整首重来”缩到“指定那两秒”，工具才算真正能进商业工作流。"
+    }
+  ]
+}

@@ -24,8 +24,8 @@
     {
       "name": "**字节即梦桌面端**（本地素材直拖 + 接 `ComfyUI`/`Blender`/一键进剪映）",
       "domain": "3D 资产与物理光追",
-      "note": "**[12/22 确认已开放 macOS 官网下载]** `jimeng.jianying.com` 已放 Mac 端安装包（支持本地原格式留档 + 跨工具联动）；待下载实测向本机剪映导草稿顺滑度后定档",
-      "nextCheck": "2026-12-29",
+      "note": "**[12/29 复核]** `jimeng.jianying.com` Mac 端安装包在位（支持本地素材原格式留档及向剪映联动）；待下个剪映混剪单实测导草稿顺滑度后定档",
+      "nextCheck": "2027-01-05",
       "url": "https://jimeng.jianying.com"
     },
     {
@@ -94,9 +94,9 @@
     {
       "name": "**Topaz `Starlight 2.7` / `Hyperion 3` & Meta `Muse Video 2`**（ComfyUI `#18574` / `#18553`）",
       "domain": "数字人与短视频工具链",
-      "note": "待按需抽测 `Starlight 2.7` 对 720p `LongCat/Realita` 数字人升 1080p/4K 的细节自然度及 Comfy 点数开销",
-      "nextCheck": "2026-12-29",
-      "url": "https://github.com/comfyanonymous/ComfyUI/commit/ae9140a4"
+      "note": "**[12/29 复核]** ComfyUI `#18669` 已把 Topaz 长视频轮询超时延至 4h；待按需抽测 `Starlight 2.7` 对 720p 数字人升 1080p/4K 的细节自然度及点位开销",
+      "nextCheck": "2027-01-05",
+      "url": "https://github.com/Comfy-Org/ComfyUI/commit/9d14e33"
     },
     {
       "name": "**World Labs `Martel`**（单图+俯视布局图 1 分钟出可编辑 3D 高斯+PBR 网格）",
@@ -197,11 +197,32 @@
       "url": "https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/blob/main/docs/lms-repair.md"
     },
     {
-      "name": "**`HyperFrames v0.10.76–0.10.79` & `HorizonKV v0.5.4`**（修 `detached Frame` + `visibleDuring` 守门 / Mac 百万上下文 52MB KV）",
+      "name": "**`HyperFrames v0.10.76–0.10.80` & `HorizonKV v0.5.4`**（修 `detached Frame` + `visibleDuring` + `--output` 变更 / Mac 52MB KV）",
       "domain": "数字人与短视频工具链",
-      "note": "`HyperFrames 0.10.79` 已修多视频 `check` 断帧崩溃（`#11052`）并加 `visibleDuring`，但自带已知 Bug `#11059`（静音起点剪辑可能提前播下段音），等修完再升；`HorizonKV`（MIT，691★）留作后续 M4 百万上下文备用",
-      "nextCheck": "2026-12-31",
-      "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.79"
+      "note": "`0.10.80` 增加并发随机默认文件名（脚本须显式传 `--output`）并提高 macOS `--gpu` 码率，但已知 Bug `#11059`（静音起点剪辑提前播下段音）仍未修，等修完再升；`HorizonKV`（MIT，691★）留作后续 M4 百万上下文备用",
+      "nextCheck": "2027-01-02",
+      "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.80"
+    },
+    {
+      "name": "**腾讯 `Hy3D: 3D Part` & `Polygen Mesh 3.0`**（ComfyUI `#18660` 部件拆出独立 GLB + AI 四边面重拓扑）",
+      "domain": "3D 资产与物理光追",
+      "note": "`12/28` 合入 ComfyUI：`3D Part` 按 `LSEG` 标签拆成 `part_i` 封装进 `.glb`，`Polygen 3.0` 支持 100–60K 面四边面重拓扑；下轮做复杂 AI 白模拆件上材质时同图对比面数锐度与 API 费用",
+      "nextCheck": "2027-01-06",
+      "url": "https://github.com/Comfy-Org/ComfyUI/commit/f0c5e28"
+    },
+    {
+      "name": "**阿里 `HappyShrimp（快乐虾米）2.0`**（百炼 API 10 分钟长曲 + 局部精准改词改旋律，可关水印）",
+      "domain": "配乐与声音工程",
+      "note": "百炼实查无参考 `¥0.2/首`、带参考 `¥0.4/首`（10s–10min 同价），支持 `enable_aigc_watermark: false` 关语音水印；有带唱词配乐或局部改句刚需时开测闭口音与底噪（油管纯 8K60 光追仍坚守无水印开源 `ACE Music`）",
+      "nextCheck": "2027-01-12",
+      "url": "https://www.aibase.com/zh/news/43139"
+    },
+    {
+      "name": "**`anomalyco/bloodshot`（`0.1.0` MIT）& `Linaqruf/kanadeus`（Apache-2.0）**（Blood 代码拍片 / 单图分层帧批注动画）",
+      "domain": "3D 资产与物理光追",
+      "note": "`bloodshot`（5,931★）定位早于 `1.0`（官方明确无向后兼容保证）；`kanadeus`（59★）验证了“单图分层 + 暂停逐帧批注改代码”；先观察不盲装，待做 2D 历史角色动态插画再抽看源码",
+      "nextCheck": "2027-01-12",
+      "url": "https://github.com/anomalyco/bloodshot"
     }
   ],
   "adopted": [
@@ -326,5 +347,5 @@
       "note": "以 `tree_hash` + `policy_digest` 硬封签配合 `sandbox-exec` 内核级禁写，并发调度内置 Gemini Neon、内置 Claude Opus 5.5 与 Codex GPT-6.3-Astra 做零上下文盲审，已在 `拆开现实.html`（`PASS_ALL`）与 `douyin-erq01` 上实测落盘"
     }
   ],
-  "updatedAt": "2026-12-28 11:08 CST"
+  "updatedAt": "2026-12-29 09:06 CST"
 }
