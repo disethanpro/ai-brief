@@ -227,6 +227,12 @@
   ],
   "adopted": [
     {
+      "name": "**Agent 媒介优先级总则 + 反冗长清单减法门禁**",
+      "date": "2026-12-29",
+      "domain": "AI 质检与 Agent 工程",
+      "note": "明确「代码/CLI ＞ 软件 API/MCP ＞ 看屏点按钮」排序；禁强迫模型输出冗长设计取舍清单空耗 Token，同步压缩 `HyperFrames` 历史版本号流水账做到增原则不增厚度"
+    },
+    {
       "name": "**`3×3` 九宫格单图分镜锁 `30–45s` 长镜稳态直出法**",
       "date": "2026-12-28",
       "domain": "AI 视频生成与精修",
@@ -347,5 +353,5 @@
       "note": "以 `tree_hash` + `policy_digest` 硬封签配合 `sandbox-exec` 内核级禁写，并发调度内置 Gemini Neon、内置 Claude Opus 5.5 与 Codex GPT-6.3-Astra 做零上下文盲审，已在 `拆开现实.html`（`PASS_ALL`）与 `douyin-erq01` 上实测落盘"
     }
   ],
-  "updatedAt": "2026-12-29 09:06 CST"
+  "updatedAt": "2026-12-29 10:02 CST"
 }
