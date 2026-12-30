@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-30",
+  "headline": "2026-12-30 · HyperFrames 0.10.82 清零音画已知坑、World Labs 迁 Atlas 与 MAGI-2/raea 边界",
+  "summary": "完成观察池 2 项到期复核（World Labs 旧 Marble 1/8 停服迁 Atlas、Qwen-Image-Layered ComfyUI 稳定在位）；HyperFrames v0.10.82 清零音频抢跑隐患并补齐断帧重抓；拆解 MAGI-2 与 raea 算力/许可红线、截图重建可编程 UI 演示片及“无录屏不合”验收准则。",
+  "items": [
+    {
+      "title": "到期复核：`World Labs` 旧 `Marble` 将于 `2027-01-08` 停服迁 `Atlas` + `Qwen-Image-Layered` 分层就位",
+      "watchlistTrigger": true,
+      "verdictType": "watch",
+      "verdictLabel": "持续观察",
+      "details": "完成今日两项观察池复核：① `World Labs` 官方公告初代 `Marble` 与 Marble API 将于 `2027-01-08` 正式停服（`2/28` 停资产直链），全面切向新架构 `Atlas / Martel`（`.spz`/`.ply` 常规可导，`.glb` 与全商用走高阶付费档）；② 开源 `QwenLM/Qwen-Image-Layered`（2,261★ Apache-2.0，HF 10.8 万下载）已有 ComfyUI 原生打包，可将单图拆为多张对齐 RGBA 透明层。",
+      "workflow": "三维高斯与实景沙盘资产绝不死绑单家即将停服的闭源接口，优先保住本地开源 `.spz` 链路；平面多层拆图走开源 `Qwen-Image-Layered` 配合现有透明底深度图工具链。",
+      "scenario": "避开旧服务停服断链风险，并为商业海报与分镜动效准备无额外版权费的多层 RGBA 拆图方案。",
+      "verdictDetail": "先观望（已更新两项复查日，后续直接按 `Atlas` 新条款评估）。",
+      "sources": [
+        { "label": "World Labs 平台公告", "url": "https://www.worldlabs.ai/blog/martel" },
+        { "label": "Qwen-Image-Layered (Apache-2.0)", "url": "https://github.com/QwenLM/Qwen-Image-Layered" }
+      ]
+    },
+    {
+      "title": "`HyperFrames v0.10.81–v0.10.82` 清零 `#11059` 音画已知坑 + 断帧自动重试与 `audioBitrate`",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "建议升级",
+      "details": "继昨日暂停观望 `0.10.80` 后，`HyperFrames` 连续发布 `v0.10.81–v0.10.82`：已知问题栏的静音起点音画抢跑（`#11059`）与编代码丢图（`#11057`）已清零；新增超时或低内存中断后校验并仅重抓缺失/损坏帧（`#11123`）、分离音轨变速不漂移（`#11120`）、`audioBitrate` 码率控制（`#11072`）；保留并发默认随机文件名调整（脚本须显式传 `--output`）。",
+      "workflow": "从当前 `0.10.75` 直接跨过过渡版升至 `0.10.82`，一次性收下多视频 `check` 修复、`visibleDuring` 全程显隐守门与断帧重试，同时在批产脚本强制写死 `--output`。",
+      "scenario": "一分钟以上多段口播加动态图表合片，防内存吃紧重头返工及变速音频偏移。",
+      "verdictDetail": "值得立刻升级本机至 `0.10.82` 并更新脚本 `--output` 护栏。",
+      "sources": [
+        { "label": "HyperFrames v0.10.82", "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.82" },
+        { "label": "HyperFrames v0.10.81", "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.81" }
+      ]
+    },
+    {
+      "title": "热点开源核验：`Sand.ai MAGI-2` 482B 权重算力/商用红线 & `raea`（Rust+Bevy 代码片场）",
+      "watchlistTrigger": false,
+      "verdictType": "watch",
+      "verdictLabel": "核清红线观望",
+      "details": "核查 12/30 刷屏的两项开源项目：① `SandAI-org/MAGI-2`（664★）放出 482B MoE（激活 27B）音画一体 540p/720p 模型代码与权重，但 `bf16` 权重达 965GB、需 8 张 240GB 级数据中心卡，且采用 `MAGI Community License` 限制商用；② `shinyobjectz/raea`（7,816★）基于 Rust+Bevy 让 Agent 写 React/TSX 本地渲染视频/3D/小游戏并自带检查，但主仓库标 `NOASSERTION` 许可未明（仅配套 `raea-skills` 与 `video-decompiler` 为 Apache-2.0/MIT）。",
+      "workflow": "严格规避单机跑不动且非商用的大模型重资产；主工作流继续坚守现有可控 WebGL/光追与合成链，仅抽看其配套 MIT/Apache 仓库的同钟与盲审结构。",
+      "scenario": "项目选型防踩「看似开源实则禁商用」或硬件显存无法落地的坑。",
+      "verdictDetail": "先观望（已记入观察池并写死显存与协议边界）。",
+      "sources": [
+        { "label": "MAGI-2 GitHub", "url": "https://github.com/SandAI-org/MAGI-2" },
+        { "label": "MAGI-2 HuggingFace", "url": "https://huggingface.co/sand-ai/MAGI-2" },
+        { "label": "raea GitHub", "url": "https://github.com/shinyobjectz/raea" }
+      ]
+    },
+    {
+      "title": "短视频工业流：静态软件截图「代码重建可交互 UI 演示」+ 6 大厂 `DESIGN.md` 防丑约束",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "值得吸收技法",
+      "details": "12/30 X 实战拆解两项实用前端视频化做法：① 给软件、总控台或 SaaS 做产品演示镜头时，跳过繁重的后期关键帧，直接让编程 Agent 根据产品截图重建干净可交互的 HTML/CSS 页面，再用代码写出丝滑镜头推拉、鼠标点击与高光聚焦；② 前端页面先行写入大厂设计规范基准参数形成 `DESIGN.md`，再配截图自检，告别“做高大上一点”的无效描述。",
+      "workflow": "配合现有的合成渲染与自动录屏工具链，以后出企业软件宣传 B-roll，不再拿真实生产系统里带杂乱数据、低锐度录屏硬凑，直接由脱敏截图重构矢量页面输出 4K60 锐利画面。",
+      "scenario": "工业巡检云平台、SaaS 总控台、科技发布会产品功能演示短片与高质感网页展示页。",
+      "verdictDetail": "值得立刻吸收「截图重建可编程矢量 UI 演示」技法进商业演示流程。",
+      "sources": [
+        { "label": "代码代替 AE 做 UI 演示", "url": "https://x.com/Tanghulu188/status/2137798059392438462" },
+        { "label": "DESIGN.md + 截图自检", "url": "https://x.com/jiege2288/status/2137735354224418903" }
+      ]
+    },
+    {
+      "title": "Agent 交付工程：「无操作录屏不合」+ 按“任务完成成本”选模型与 `GeminiDock` 边界",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "建议纳管门禁",
+      "details": "12/30 三条一线经验总结：① 高产团队把交互功能破坏性测试后的「真实浏览器操作录屏」作为合并硬门槛，无录屏证据不放行；② 百万 Token 标价最低的模型往往因反复重试、工具死循环拉高最终“任务完成总成本”；③ 开源 `hejingzhouai/geminidock`（1,426★ MIT）通过 macOS 辅助功能封装客户端，但涉及全局系统权限与账号合规灰区，主力机宜谨慎隔离。",
+      "workflow": "在交互网页和展示站点交付中把「真实操作录屏验证」列为高风险改动的标准收据；建模与写剧本路由坚持按“一次做对总消耗”挑强推理模型，不图单价低贪小失大。",
+      "scenario": "三维互动网页上线前防交互失灵漏检，以及合理分配主力推理额度。",
+      "verdictDetail": "「交互交付须附真实操作录屏」值得写入验收规范；`GeminiDock` 先观望。",
+      "sources": [
+        { "label": "无录屏不合工业化底座", "url": "https://x.com/libhhv/status/2137916304212574469" },
+        { "label": "任务完成成本视角", "url": "https://x.com/thsottiaux/status/2137718503365054966" },
+        { "label": "GeminiDock (MIT)", "url": "https://github.com/hejingzhouai/geminidock" }
+      ]
+    }
+  ],
+  "editorial": [
+    {
+      "title": "云服务停服往往比硬件折旧更突然，底层可控才是真护城河",
+      "body": "前脚还在热捧的世界模型平台，转头就能通知下个月停服迁移。做商业视听交付，能握在手里的标准几何、本地开源节点和可独立运行的渲染文件，远比任何会随时关停的网页接口值钱。"
+    },
+    {
+      "title": "算单价的是外行，算“一次做对完成账”的才是内行",
+      "body": "百万 Token 单价便宜五倍的模型，只要多返工三次、多跑两轮死循环，算上人盯屏的时间早就倒贴。把算力花在一次就对的推理和门禁上，反而最省钱。"
+    },
+    {
+      "title": "先拿截图重构矢量界面再写运镜，把“录屏糊”彻底留在昨天",
+      "body": "软件演示片最怕原界面文字小、数据杂、放大全锯齿。用代码重建一层极简脱敏的矢量界面再拍，既保住了 4K60 刀锋清晰度，又把每一下光标焦点稳稳攥在自己手里。"
+    }
+  ]
+}

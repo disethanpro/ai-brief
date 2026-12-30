@@ -99,17 +99,17 @@
       "url": "https://github.com/Comfy-Org/ComfyUI/commit/9d14e33"
     },
     {
-      "name": "**World Labs `Martel`**（单图+俯视布局图 1 分钟出可编辑 3D 高斯+PBR 网格）",
+      "name": "**World Labs `Martel` & `Atlas`**（原 `Marble` 将于 `2027-01-08` 停服，全面转向 `Atlas` / 单图出 `.spz`/`.glb`）",
       "domain": "3DGS × 物理光追",
-      "note": "核验实际账号导出 `.spz/.glb` 所在付费档位与 Blender 5.3 OpenCV→OpenGL 轴向转换实效",
-      "nextCheck": "2026-12-30",
+      "note": "**[12/30 复核]** 官方公告旧 `Marble` 及 API 于 `2027-01-08` 关停（2/28 删资产直链）；顺延核验新 `Atlas / Martel` 商业档导出 `.glb` 收费与 Blender 5.3 轴向转换",
+      "nextCheck": "2027-01-09",
       "url": "https://www.worldlabs.ai/blog/martel"
     },
     {
       "name": "**ComfyUI `Ideogram 4.6 Layerize` & `Qwen/Qwen-Image-Layered`**（PS 级多层 RGBA 拆图）",
       "domain": "商业视觉与演示录屏",
-      "note": "在 云端 GPU 实测一次开源 `Qwen-Image-Layered`（Apache 2.0）对比现有 `Nano Banana 3` 对复杂中文海报的拆层干净度",
-      "nextCheck": "2026-12-30",
+      "note": "**[12/30 复核]** `QwenLM/Qwen-Image-Layered`（2,261★ Apache-2.0，HF 10.8 万下载）ComfyUI 原生工作流稳定在位；下轮在 云端 GPU 同图实测与 `Nano Banana 3` 中文海报拆层干净度",
+      "nextCheck": "2027-01-06",
       "url": "https://github.com/QwenLM/Qwen-Image-Layered"
     },
     {
@@ -197,11 +197,11 @@
       "url": "https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/blob/main/docs/lms-repair.md"
     },
     {
-      "name": "**`HyperFrames v0.10.76–0.10.80` & `HorizonKV v0.5.4`**（修 `detached Frame` + `visibleDuring` + `--output` 变更 / Mac 52MB KV）",
+      "name": "**`HyperFrames v0.10.76–0.10.82` & `HorizonKV v0.5.4`**（清零 `#11059` 音画已知坑 + 断帧重试 + `--output` 变更 / Mac 52MB KV）",
       "domain": "数字人与短视频工具链",
-      "note": "`0.10.80` 增加并发随机默认文件名（脚本须显式传 `--output`）并提高 macOS `--gpu` 码率，但已知 Bug `#11059`（静音起点剪辑提前播下段音）仍未修，等修完再升；`HorizonKV`（MIT，691★）留作后续 M4 百万上下文备用",
+      "note": "**[12/30 复核]** `0.10.81–0.10.82` 已清零 `#11057/#11059` 已知问题，补齐 `audioBitrate`、变速不漂移与超断帧重抓（脚本必加 `--output`），待确认即可升本机 `0.10.82`；`HorizonKV`（MIT，691★）留作后续 M4 百万上下文备用",
       "nextCheck": "2027-01-02",
-      "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.80"
+      "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.82"
     },
     {
       "name": "**腾讯 `Hy3D: 3D Part` & `Polygen Mesh 3.0`**（ComfyUI `#18660` 部件拆出独立 GLB + AI 四边面重拓扑）",
@@ -223,6 +223,20 @@
       "note": "`bloodshot`（5,931★）定位早于 `1.0`（官方明确无向后兼容保证）；`kanadeus`（59★）验证了“单图分层 + 暂停逐帧批注改代码”；先观察不盲装，待做 2D 历史角色动态插画再抽看源码",
       "nextCheck": "2027-01-12",
       "url": "https://github.com/anomalyco/bloodshot"
+    },
+    {
+      "name": "**`SandAI-org/MAGI-2`（482B MoE 音画一体）& `shinyobjectz/raea`（Rust+Bevy 出片引擎）**",
+      "domain": "AI 视频生成与精修",
+      "note": "`MAGI-2`（664★）`bf16` 965GB 需 8×240GB 卡且限非商用协议；`raea`（7,816★）主仓 `NOASSERTION`，仅抽看其 Apache-2.0 `raea-skills` 与 MIT `video-decompiler` 时钟/盲审设计",
+      "nextCheck": "2027-01-13",
+      "url": "https://github.com/SandAI-org/MAGI-2"
+    },
+    {
+      "name": "**`hejingzhouai/geminidock`（MIT `AXUIElement` 驱动本机客户端）**",
+      "domain": "AI 质检与 Agent 工程",
+      "note": "1,426★ MIT，走系统辅助功能调用已登录客户端；因需开全局辅助权限且含账号策略灰区，主力机不乱挂，仅留档观察",
+      "nextCheck": "2027-01-13",
+      "url": "https://github.com/hejingzhouai/geminidock"
     }
   ],
   "adopted": [
@@ -353,5 +367,5 @@
       "note": "以 `tree_hash` + `policy_digest` 硬封签配合 `sandbox-exec` 内核级禁写，并发调度内置 Gemini Neon、内置 Claude Opus 5.5 与 Codex GPT-6.3-Astra 做零上下文盲审，已在 `拆开现实.html`（`PASS_ALL`）与 `douyin-erq01` 上实测落盘"
     }
   ],
-  "updatedAt": "2026-12-29 10:02 CST"
+  "updatedAt": "2026-12-30 09:09 CST"
 }
