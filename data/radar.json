@@ -113,17 +113,17 @@
       "url": "https://github.com/QwenLM/Qwen-Image-Layered"
     },
     {
-      "name": "**`GameAsset-Tex-4B`**（Apache 2.0 本地 8.29GB 显存 2K PBR 多视角贴图 LoRA）",
+      "name": "**`GameAsset-Tex-4B`**（MIT 本地 8.29GB 显存 2K PBR 多视角贴图 LoRA）",
       "domain": "3D 资产与物理光追",
-      "note": "在 云端 GPU 上拿一个 Blender 或 `Seed3D` 纯白模实测 `fp8_e4m3fn`（1536px 10 视角→2K `sharp_anchor_v2` 烘焙）金属与机械件 PBR 贴图锐度",
-      "nextCheck": "2026-12-31",
+      "note": "**[1/1 复核]** 23★ MIT（`12/23` 推仓）；下轮在 云端 GPU 上拿 `GFX100RF` 4.5 万面纯白模实测 `fp8_e4m3fn` 金属与机械件 PBR 贴图锐度",
+      "nextCheck": "2027-01-08",
       "url": "https://github.com/studie-tech/GameAsset-Tex-4B"
     },
     {
       "name": "**`Pruna P-Video-2 Pro Replace & Lipsync` / `Eleven Lipsync`**（云端换人换口型备选）",
       "domain": "配乐与声音工程",
-      "note": "对比自建 `SenseNova-Realita`：实测一次 `P-Video-2 Pro Replace` 运镜保真度（$0.1716/s@1080p）与 `Eleven Lipsync` 4K 出海配音延迟",
-      "nextCheck": "2026-12-31",
+      "note": "**[1/1 复核]** ComfyUI 节点与 `Eleven Dubbing v2.5 + Lipsync` 定位清晰（自动检说话人重绘口部）；待下一条出海多语种配音单实测延迟与费用",
+      "nextCheck": "2027-01-08",
       "url": "https://github.com/Comfy-Org/ComfyUI/commit/28a70744d5"
     },
     {
@@ -183,11 +183,11 @@
       "url": "https://github.com/Supra-3D/SUPRA-Tex"
     },
     {
-      "name": "**`SPZ v4` 双栖高斯管线（`nianticlabs/spz` + `Spark 2.0` 流式 LoD）**",
+      "name": "**`SPZ v4` 双栖高斯管线（`nianticlabs/spz` + `sparkjsdev/spark v2.5.0` 流式 LoD）**",
       "domain": "3DGS × 物理光追",
-      "note": "跟踪 `spz v4` 开源 WASM 解码器与 `Spark 2.0` WebGL2 流式 LoD 正式发版，实测同一份 `.spz` 同时进 Blender 5.3 光追与 B 端离线 HTML 的体积与帧率",
-      "nextCheck": "2026-12-31",
-      "url": "https://github.com/nianticlabs/spz"
+      "note": "**[1/1 复核]** `sparkjsdev/spark v2.5.0`（4,285★ MIT，`12/25` 发布）已支持 `SPZ v4` + `zrip`（解压快 `3.2–3.7×`、加载快 `8–19%`）及 `SOG v3`；`nianticlabs/spz` 仍停在 `v3.0.0`，Web 端直接采纳 `Spark 2.5` 测试",
+      "nextCheck": "2027-01-08",
+      "url": "https://github.com/sparkjsdev/spark/releases/tag/v2.5.0"
     },
     {
       "name": "**`Alissonerdx` MiniMax-H3 `LMS v1.0 Repair` & 腾讯 `HY-World 3`**（去快动作拉丝 LoRA / 8K 全景→3DGS→Blender）",
@@ -197,11 +197,11 @@
       "url": "https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/blob/main/docs/lms-repair.md"
     },
     {
-      "name": "**`HyperFrames v0.10.76–0.10.82` & `HorizonKV v0.5.4`**（清零 `#11059` 音画已知坑 + 断帧重试 + `--output` 变更 / Mac 52MB KV）",
+      "name": "**`HyperFrames v0.10.76–0.10.85` & `HorizonKV v0.5.4`**（源输入零覆写保护 + 清零 `#11059` + `--output` 变更 / Mac 52MB KV）",
       "domain": "数字人与短视频工具链",
-      "note": "**[12/30 复核]** `0.10.81–0.10.82` 已清零 `#11057/#11059` 已知问题，补齐 `audioBitrate`、变速不漂移与超断帧重抓（脚本必加 `--output`），待确认即可升本机 `0.10.82`；`HorizonKV`（MIT，691★）留作后续 M4 百万上下文备用",
+      "note": "**[1/1 复核]** `0.10.83–0.10.85`（`12/31` 发布）全面补齐渲染/抠图/转写对源文件的只读保护与长轴无间隙试听，待确认即从 `0.10.75` 直升 `0.10.85`（脚本必加 `--output`）；`HorizonKV`（MIT，691★）留作后续 M4 百万上下文备用",
       "nextCheck": "2027-01-02",
-      "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.82"
+      "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.85"
     },
     {
       "name": "**腾讯 `Hy3D: 3D Part` & `Polygen Mesh 3.0`**（ComfyUI `#18660` 部件拆出独立 GLB + AI 四边面重拓扑）",
@@ -237,6 +237,27 @@
       "note": "1,426★ MIT，走系统辅助功能调用已登录客户端；因需开全局辅助权限且含账号策略灰区，主力机不乱挂，仅留档观察",
       "nextCheck": "2027-01-13",
       "url": "https://github.com/hejingzhouai/geminidock"
+    },
+    {
+      "name": "**Meta `Stem Fission`（MIT 音频分轨 + 去混响）**",
+      "domain": "配乐与声音工程",
+      "note": "`facebookresearch/stem-fission`（1,054★ MIT，`12/31` 发布）：一键拆分人声/鼓/贝斯并去除室内混响；遇到带回声实拍干声或混音拆轨单时立刻拉测，不在空档期堆玩具",
+      "nextCheck": "2027-01-15",
+      "url": "https://github.com/facebookresearch/stem-fission"
+    },
+    {
+      "name": "**`kajisho5/ffmpeg-skill`（`v5.7.0` MIT 本地零 API 剪辑包） & `Qwen-Image 3.5force_rgba`**",
+      "domain": "AI 质检与 Agent 工程",
+      "note": "`ffmpeg-skill`（19,770★）整合 41+ FFmpeg 工具但较重，防上下文膨胀先观望待口播批粗剪对照自研脚本取舍；`Qwen-Image 3.5` 已进 ComfyUI（`2560²` + `consistent_edit` + `force_rgba` 需配透明提示词）",
+      "nextCheck": "2027-01-15",
+      "url": "https://github.com/kajisho5/ffmpeg-skill"
+    },
+    {
+      "name": "**`Grok 5 Beta`（AA 60 分 / `$2/$6` 百万 Token）**",
+      "domain": "3D 资产与物理光追",
+      "note": "AA 指数从 34 跃至 60，同题前端 `/goal` 实测 `$7 / 9min`（对比 `Opus 5.6$12 / 18min`、`GPT-6.3 Astra$38 / 7min`）；测试期先观望稳定性与后续降本接入",
+      "nextCheck": "2027-01-15",
+      "url": "https://x.com/dotey/status/2138774959824748988"
     }
   ],
   "adopted": [
@@ -367,5 +388,5 @@
       "note": "以 `tree_hash` + `policy_digest` 硬封签配合 `sandbox-exec` 内核级禁写，并发调度内置 Gemini Neon、内置 Claude Opus 5.5 与 Codex GPT-6.3-Astra 做零上下文盲审，已在 `拆开现实.html`（`PASS_ALL`）与 `douyin-erq01` 上实测落盘"
     }
   ],
-  "updatedAt": "2026-12-30 09:09 CST"
+  "updatedAt": "2027-01-01 08:33 CST"
 }

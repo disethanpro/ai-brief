@@ -1,0 +1,91 @@
+{
+  "date": "2027-01-01",
+  "headline": "2027-01-01 · Spark 2.5 提速 SPZ v4、Meta 开源音频分轨去混响与 HyperFrames 0.10.85",
+  "summary": "完成跨年 3 项观察池到期复核（Spark v2.5.0 支持 SPZ v4 提速 3.7 倍解压，ComfyUI 新合入 Qwen-Image 3.5）；重点收入 Meta MIT 开源分轨去混响 Stem Fission、HyperFrames 0.10.85 源码只读护栏、ffmpeg-skill 5.7，以及元旦定期清理冗余 Skill 防上下文膨胀建议。",
+  "items": [
+    {
+      "title": "到期复核：`Spark v2.5.0` 提速 `SPZ v4` 加载 + ComfyUI 合入 `Qwen-Image 3.5`（含 `force_rgba` 透明底）",
+      "watchlistTrigger": true,
+      "verdictType": "watch",
+      "verdictLabel": "持续观察",
+      "details": "完成跨年 3 项到期复核：① `sparkjsdev/spark` 已发布 `v2.5.0`（4,285★ MIT，集成 `v2.4` 新增的 `SPZ v4` 读取并用 `zrip` 将 ZSTD 解压提速 `3.2–3.7×`，加载快 `8–19%` 且支持 `SOG v3`）；② `GameAsset-Tex-4B`（23★ MIT）与 `Eleven Lipsync / P-Video-2` 顺延至 `2027-01-08` 等下个白模贴图与出海配音单实测；③ `ComfyUI` 于 12/31 合入 `#18770` 新增 `Qwen-Image 3.5` 节点（支持 `2560×2560`、`consistent_edit` 与 `force_rgba`，代码注明需附 `Transparent background.` 才稳定出真透明通道）。",
+      "workflow": "Web 端三维高斯展厅可以直接靠 `Spark 2.5.0` 更轻更快地加载 `.spz v4` 模型，不用反复造自定义解压器；平面透明底除现有生图引擎外又多了一个开源生态路由。",
+      "scenario": "大型高斯泼溅三维网页展厅快速加载，及高频商业图一致改稿与透明抠图备选。",
+      "verdictDetail": "先观望（已更新三项复查记录并登记 `Qwen-Image 3.5` 透明提示词要点）。",
+      "sources": [
+        { "label": "Spark v2.5.0 (MIT)", "url": "https://github.com/sparkjsdev/spark/releases/tag/v2.5.0" },
+        { "label": "ComfyUI Qwen-Image 3.5 #18770", "url": "https://github.com/Comfy-Org/ComfyUI/commit/d23ff2d" },
+        { "label": "GameAsset-Tex-4B (MIT)", "url": "https://github.com/studie-tech/GameAsset-Tex-4B" }
+      ]
+    },
+    {
+      "title": "Meta 开源 `Stem Fission`（1,054★ MIT）：一键拆分人声/鼓/贝斯并消除室内混响",
+      "watchlistTrigger": false,
+      "verdictType": "watch",
+      "verdictLabel": "按需拉测",
+      "details": "Meta 研究团队于 `12/31` 开源并登上今日 Product Hunt 的 `facebookresearch/stem-fission`（1,054★，MIT 商用友好许可），可一键将混合音频拆分成独立干声、鼓点与贝斯等分轨，并自带去混响（de-reverb）清洗室内回声。",
+      "workflow": "日常做数字人声音克隆或访谈口播时，实拍现场常带空间混响或环境底噪，以前直接进音色参考或字幕对齐容易发闷；后续遇到脏声母本可直接用它先把人声和混响剥离干净。",
+      "scenario": "现场实拍人物访谈提取纯净干声、消除小房间空腔回声，及整理多轨配乐母带样本。",
+      "verdictDetail": "先观望（已记入声音工程备选清单，下个碰到实拍带混响或需要拆分音轨的项目再拉取实测，不在空档期硬堆玩具）。",
+      "sources": [
+        { "label": "Meta Stem Fission (MIT)", "url": "https://github.com/facebookresearch/stem-fission" }
+      ]
+    },
+    {
+      "title": "`HyperFrames v0.10.83–v0.10.85` 跨年连发：全面补齐「输入源码只读防覆写」与无缝分割试听",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "建议立即升级",
+      "details": "继 `0.10.82` 清零 `#11059` 音画已知坑后，`HyperFrames` 在 `12/30–12/31` 连发 `v0.10.83–v0.10.85`：全面修补渲染、批量导出、`snapshot`、对比图、本地抓屏、音频转写与 `remove-background` 抠图等命令不再覆写输入源文件/原图（`#11286/#11288/#11289`），Studio 修复长轴拖放定位与分割点无声间隙试听。",
+      "workflow": "直接将本机生产工具链从 `0.10.75` 跳过过渡版升至 `0.10.85`，一次性收下断帧重试、`visibleDuring` 全程可见守门与源文件防误覆盖护栏（脚本继续保持显式传 `--output`）。",
+      "scenario": "长期维护可编程动效工程和反复对同一份视频做人前字后抠图时，彻底保护输入母版安全。",
+      "verdictDetail": "值得立刻升级本机至 `HyperFrames 0.10.85` 并同步更新工程配置说明。",
+      "sources": [
+        { "label": "HyperFrames v0.10.85", "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.85" },
+        { "label": "HyperFrames v0.10.84", "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.84" }
+      ]
+    },
+    {
+      "title": "`kajisho5/ffmpeg-skill`（19,770★ `v5.7.0` MIT）：零 API 费把 41+ FFmpeg 工具打包进本地剪辑流",
+      "watchlistTrigger": false,
+      "verdictType": "watch",
+      "verdictLabel": "防膨胀观望",
+      "details": "高星开源项目 `ffmpeg-skill` 连发 `v5.6.0–v5.7.0`（npm 标明 MIT 许可），将剔除口误、混音压限、字幕对齐、OCR 等 19 类 41+ 本地剪辑能力集成为单个 Agent 工具包，全程本机跑 FFmpeg 不耗第三方 API 费，并支持吐出精确词级时间戳。",
+      "workflow": "本机已有顺手的口播粗剪与合成流水线，功能有明显重叠；为防止无关 Skill 塞爆模型上下文，当前不盲目全套安装，仅留作后续大批口播长素材提效对照。",
+      "scenario": "高密度口播长素材批量去气口/口误、本地零 API 费用快速预处理与时间轴打标。",
+      "verdictDetail": "先观望（避免重复造轮子堆 Skill，待真遇到大批量口播粗剪瓶颈再对比现有管线按需取用）。",
+      "sources": [
+        { "label": "ffmpeg-skill GitHub", "url": "https://github.com/kajisho5/ffmpeg-skill" }
+      ]
+    },
+    {
+      "title": "2027 元旦工程防乱铁律：定期清理冗余 Skill 列表 + `Grok 5 Beta` 耗时账单实测",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "值得纳入体检",
+      "details": "今日两条工程观察互为提醒：① 提醒跨平台共用多个客户端时，定期盘点并删去不再使用的休眠 Skill，防止元数据不断撑大上下文；② 同日公布 `Grok 5 Beta`（AA 综合指数从 34 升至 `60`，API `$2/$6` 百万 Token 测试期半价），同题前端 `/goal` 实测耗费 `9 分钟 $7`（对比 `Opus 5.6` 为 `18 分钟 $12`、`GPT-6.3 Astra` 为 `7 分钟 $38`）。",
+      "workflow": "接续《加新必删旧》思路，把“月度/季度清理闲置 Skill 与观察池满 30 天清灰”定为固定维护动作；旗舰模型按场景与总完成耗时动态路由，`Grok 5 Beta` 继续等正式版稳态表现。",
+      "scenario": "长期维护跨端 AI 工具链不臃肿变笨，以及合理规划高难度前端与 3D 编码算力预算。",
+      "verdictDetail": "「月度共享 Skill 目录盘点减法」值得立刻纳管为维护准则；`Grok 5` 先观望。",
+      "sources": [
+        { "label": "定期清理冗余 Skill 提醒", "url": "https://x.com/dotey/status/2138787146429288904" },
+        { "label": "Grok 5 指数与定价拆解", "url": "https://x.com/dotey/status/2138774959824748988" },
+        { "label": "同题 `/goal` 账单实测", "url": "https://x.com/appllamaio/status/2138761093787054350" }
+      ]
+    }
+  ],
+  "editorial": [
+    {
+      "title": "新年的第一笔技术收益，往往来自给工具箱“断舍离”",
+      "body": "昨天刚学会少写废话省 Token，今天一开年就该盘一次家里堆了多少“装完再没用过”的插件和规则。留住真正每周跑三次的硬工具，模型反而更清醒、跑得更稳。"
+    },
+    {
+      "title": "好工具成熟到最后，拼的是“绝不弄坏你的原始素材”",
+      "body": "`HyperFrames` 这两天连发四五版都在修同一件事：跑抠图、截图和转写时老老实实只写新输出，别把你的原页面和原视频盖掉。越是批量自动化，输入文件的只读底线越值钱。"
+    },
+    {
+      "title": "“去混响”比任何后期修音都管用，省掉一半后期折腾",
+      "body": "就像 3D 渲染最怕底模穿模一样，声音工程最怕实拍回声混在原音里。先把杂响和伴奏干净拆开，后面不管是对口型还是做声纹，每一步都会顺十倍。"
+    }
+  ]
+}
