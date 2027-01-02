@@ -197,11 +197,11 @@
       "url": "https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/blob/main/docs/lms-repair.md"
     },
     {
-      "name": "**`HyperFrames v0.10.76–0.10.85` & `HorizonKV v0.5.4`**（源输入零覆写保护 + 清零 `#11059` + `--output` 变更 / Mac 52MB KV）",
+      "name": "**`HyperFrames v0.10.76–0.10.86` & `HorizonKV v0.5.4`**（源输入零覆写保护 + 卡片裁剪/CSS隔离修复 + `--output` 变更 / Mac 52MB KV）",
       "domain": "数字人与短视频工具链",
-      "note": "**[1/1 复核]** `0.10.83–0.10.85`（`12/31` 发布）全面补齐渲染/抠图/转写对源文件的只读保护与长轴无间隙试听，待确认即从 `0.10.75` 直升 `0.10.85`（脚本必加 `--output`）；`HorizonKV`（MIT，691★）留作后续 M4 百万上下文备用",
-      "nextCheck": "2027-01-02",
-      "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.85"
+      "note": "**[1/2 复核]** `0.10.86`（`1/1` 发布）继续修复翻转卡片裁剪导出（`#11352/#11350`）、页面 `img` 样式误伤视频尺寸（`#11346`）与 `<source>` 变量音轨单次播放（`#11038`），待确认后从 `0.10.75` 直升 `0.10.86`（脚本必加 `--output`）；`HorizonKV`（MIT，896★）`12/31` 更新，留作 M4 百万上下文备用",
+      "nextCheck": "2027-01-09",
+      "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.86"
     },
     {
       "name": "**腾讯 `Hy3D: 3D Part` & `Polygen Mesh 3.0`**（ComfyUI `#18660` 部件拆出独立 GLB + AI 四边面重拓扑）",
@@ -258,6 +258,27 @@
       "note": "AA 指数从 34 跃至 60，同题前端 `/goal` 实测 `$7 / 9min`（对比 `Opus 5.6$12 / 18min`、`GPT-6.3 Astra$38 / 7min`）；测试期先观望稳定性与后续降本接入",
       "nextCheck": "2027-01-15",
       "url": "https://x.com/dotey/status/2138774959824748988"
+    },
+    {
+      "name": "**`MAGI-2.5 & 腾讯 Hy3D UV 4.0`（ComfyUI `#18804 / #18794`）**",
+      "domain": "3D 资产与物理光追",
+      "note": "`MAGI-2.5` 云端按秒计费 `$0.1144/s`（30s 1080p 音画一体约 `$3.43`）；`Hy3D UV 4.0` 支持 `GLB/OBJ/FBX` 自动平滑展 UV，补齐 `3D Part + Polygen 3.0` 链条；下轮白模贴图或长镜对照时实测",
+      "nextCheck": "2027-01-09",
+      "url": "https://github.com/Comfy-Org/ComfyUI/commit/619d70d"
+    },
+    {
+      "name": "**`nuyoah-ai-works/kling45-anime-director`（MIT）**",
+      "domain": "AI 视频生成与精修",
+      "note": "`356★ MIT`（1/1 推仓）；针对 Kling 4.5 `3–45s` 多镜头漫剧/分镜提示词 Skill，按需借鉴其节拍结构，不盲目全套塞进全局 Skill 目录防膨胀",
+      "nextCheck": "2027-01-16",
+      "url": "https://github.com/nuyoah-ai-works/kling45-anime-director"
+    },
+    {
+      "name": "**`Verge`（Rust+GPUI+Local MCP 网络调试器）**",
+      "domain": "AI 视听工程",
+      "note": "几十 MB 内存 + MitM + Local MCP，消除代理抓包与 AI 调试冲突；下轮遇到多端抓取或代理抓包冲突再抽测",
+      "nextCheck": "2027-01-16",
+      "url": "https://x.com/zzzgydi/status/2138917813775655003"
     }
   ],
   "adopted": [
@@ -388,5 +409,5 @@
       "note": "以 `tree_hash` + `policy_digest` 硬封签配合 `sandbox-exec` 内核级禁写，并发调度内置 Gemini Neon、内置 Claude Opus 5.5 与 Codex GPT-6.3-Astra 做零上下文盲审，已在 `拆开现实.html`（`PASS_ALL`）与 `douyin-erq01` 上实测落盘"
     }
   ],
-  "updatedAt": "2027-01-01 08:33 CST"
+  "updatedAt": "2027-01-02 08:32 CST"
 }

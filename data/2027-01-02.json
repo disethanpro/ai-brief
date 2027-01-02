@@ -1,0 +1,121 @@
+{
+  "date": "2027-01-02",
+  "headline": "2027-01-02 早间 AI 视听与工具增量早报",
+  "summary": "HyperFrames v0.10.86 修卡片裁剪与 CSS 串扰（到期建议直升）；ComfyUI 新增 MAGI-2.5（$0.1144/s）与腾讯 Hy3D UV 4.0 节点；Kling 4.5 开源 3-45s 分镜导演 Skill；MCP 懒加载缓存失活陷阱与性能实测护栏值得立刻吸收。",
+  "items": [
+    {
+      "title": "1. HyperFrames v0.10.86 与 HorizonKV（896★ MIT）观察池到期复核",
+      "watchlistTrigger": true,
+      "verdictType": "adopt",
+      "verdictLabel": "建议升级 HyperFrames 至 0.10.86（HorizonKV 继续观望）",
+      "details": "HyperFrames 在 v0.10.81-0.10.85 补齐源文件只读保护后，1/1 刚发布 v0.10.86：修复翻转卡片导出裁剪异常（#11352）、翻转视频卡片隐藏背面（#11350）、页面 img 全局样式误拉伸导出视频（#11346）、source 变量音频只播选定文件一次（#11038）及注释开头 HTML 渲染失败（#11067）。同批复核的 HorizonKV（ashhart/HKV，MIT 协议）涨至 896 星且 12/31 仍有代码更新。",
+      "workflow": "本机 HyperFrames 目前停在 0.10.75。升级到 0.10.86 后，既能吃到零覆写保护，也能消除卡片翻转组件与全局 img 样式串扰导致视频比例变形的隐患（升级后 CLI 脚本需显式带 --output 参数）。HorizonKV 继续留作 M4 端百万上下文备用。",
+      "scenario": "做产品拆解口播贴片、Web 动效转成片、带卡片翻转与动态画中画的视频模板封装时直接生效。",
+      "verdictDetail": "HyperFrames 0.10.86 建议立即确认升级；HorizonKV 保持观望，1/9 再复核。",
+      "sources": [
+        {
+          "label": "HyperFrames v0.10.86 Release",
+          "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.86"
+        },
+        {
+          "label": "ashhart/HKV (HorizonKV)",
+          "url": "https://github.com/ashhart/HKV"
+        }
+      ]
+    },
+    {
+      "title": "2. ComfyUI 元旦双节点上新：MAGI-2.5 云端计价落地（$0.1144/s）+ 腾讯 Hy3D UV 4.0",
+      "watchlistTrigger": false,
+      "verdictType": "watch",
+      "verdictLabel": "先观望（已入观察池，1/9 结合实测复核）",
+      "details": "ComfyUI 官方仓库在 1/1 连落两笔 Partner Nodes 提交：其一是 MAGI-2.5 节点（#18804），支持 T2V/I2V/R2V 与 end_image 首尾帧控制，参考视频上限 30s、单段原生音画同步输出 1080p，节点标价明确写死 $0.1144/s（30s 约 $3.43），把原本需要 8 张 240GB 显卡且非商用的本地开源权重大幅拉进按秒云调用；其二是腾讯 Hy3D UV 4.0 节点（#18794），输入 GLB/OBJ/FBX 并支持 enable_auto_smoothing 自动平滑，直接吐出 obj_url、fbx_url 与 UV 展开贴图。",
+      "workflow": "价格对比一目了然：Kling 4.5 走 480p 抽卡约 0.11 元/s、1080p 约 $0.08/s，MAGI-2.5（$0.1144/s）略贵但能跑单段 30s 音画一体，适合作为长镜头备选；腾讯 Hy3D 节点加上前几天合入的 3D Part 分件与 Polygen 3.0 四边面重建，把分段、拓扑到 UV 4.0 串成一条链，可在给白模做自动展 UV 前试跑对比。",
+      "scenario": "30s 连贯音画概念短片生成（MAGI-2.5），以及 AI 生成粗糙白模进 Blender 前的自动分段、拓扑与展 UV 预处理（Hy3D UV 4.0）。",
+      "verdictDetail": "先观望，待下周有长镜头对照或白模展 UV 需求时直接按节点实测性价比。",
+      "sources": [
+        {
+          "label": "ComfyUI Commit 619d70d (MAGI-2.5 #18804)",
+          "url": "https://github.com/Comfy-Org/ComfyUI/commit/619d70d"
+        },
+        {
+          "label": "ComfyUI Commit 0aa03ca (Hy3D UV 4.0 #18794)",
+          "url": "https://github.com/Comfy-Org/ComfyUI/commit/0aa03ca"
+        }
+      ]
+    },
+    {
+      "title": "3. kling45-anime-director（356★ MIT）：可灵 4.5 的 3-45s 多镜头分镜导演 Skill",
+      "watchlistTrigger": false,
+      "verdictType": "watch",
+      "verdictLabel": "先观望（按需借鉴结构，不盲装进全局目录）",
+      "details": "作者 nanyuan0412 在 1/1 开源了 nuyoah-ai-works/kling45-anime-director（356 星，MIT 协议），把 Kling 4.5 Preview 3-45s 多镜头调度、机位切换和风格化分镜提示词封装成可直接调用的导演 Skill。",
+      "workflow": "与我们当前的 Kling 4.5 低清盲测抽卡、3x3 九宫格同屏多机位工作流高度互补：它针对 45s 长序列把镜头转场与情绪节奏拆成固定节拍块，很适合在制作古籍工艺短片、漫剧或结构叙事分镜时参考模板；按上下文瘦身原则，需要时单次拉取参考即可，不整包塞进常驻 Skill 列表防冗余。",
+      "scenario": "需要用可灵 4.5 一次性生成 15-45s 多镜头连贯动态分镜或风格化剧情短片。",
+      "verdictDetail": "先观望，纳入观察池作为多镜头分镜提示词的按需参考模板。",
+      "sources": [
+        {
+          "label": "nuyoah-ai-works/kling45-anime-director",
+          "url": "https://github.com/nuyoah-ai-works/kling45-anime-director"
+        },
+        {
+          "label": "X 原帖 (@dajumaoai)",
+          "url": "https://x.com/dajumaoai/status/2138953540325241297"
+        }
+      ]
+    },
+    {
+      "title": "4. Agent 成本与性能双护栏：MCP 懒加载反涨价陷阱 + Grok 5 反敷衍性能约束",
+      "watchlistTrigger": false,
+      "verdictType": "adopt",
+      "verdictLabel": "值得立刻吸收进工程工作流与交付护栏",
+      "details": "工程侧出现两条直接能省钱和提质的一线实践：一、@zcswl7961 实测指出，对话中途按需懒加载新 MCP 工具会改变工具列表前缀并击穿 Prompt Caching 缓存哈希，导致后续 10 多轮上下文按全价重算，很多时候反比会话伊始固定工具集合更烧钱；二、@poteto 公开了测试 Grok 5 时的高强度性能约束提示词：严禁通过缓存结果、降精度、限流或设上限等敷衍手段绕过瓶颈，必须先定位带宽、算力或帧时间真实下限，改动后未测出提速即回滚。",
+      "workflow": "两条规则直接契合多轮 Agent 降本与高帧率渲染优化：同一工作流会话尽量保持工具列表稳定、重工具拆给独立子 Agent 隔离上下文；遇到 Blender 节点树卡顿、WebGL 掉帧或 ffmpeg 压片慢时，强制 AI 先跑基准耗时定位瓶颈再动手改代码，彻底杜绝假优化。",
+      "scenario": "日常多轮长上下文代码开发降本，以及 WebGL 展台、物理光追场景与视频合成管线的真实性能调优。",
+      "verdictDetail": "值得立刻吸收进工程规则，将静态工具前缀与实测提速硬门槛固化为默认规范。",
+      "sources": [
+        {
+          "label": "Prompt Caching 失活实测 (@zcswl7961)",
+          "url": "https://x.com/zcswl7961/status/2138707480247152840"
+        },
+        {
+          "label": "反敷衍性能约束提示词 (@poteto)",
+          "url": "https://x.com/poteto/status/2138816906245349788"
+        }
+      ]
+    },
+    {
+      "title": "5. Verge（Rust+GPUI+Local MCP 抓包调试器）与“本地确定性工具优先”工程共识",
+      "watchlistTrigger": false,
+      "verdictType": "watch",
+      "verdictLabel": "先观望（列入联调备选工具，1/16 复核）",
+      "details": "原 Clash Verge 作者 @zzzgydi 发布用 Rust + GPUI + Mihomo 写的原生桌面调试器 Verge：抛弃重型 WebView 把内存压到几十 MB，内建 MitM 抓包检查与 Local MCP Server，让 AI Agent 可直接读请求日志排查接口问题而不与本地代理规则打架。同时社区（@poteto、@chenchengpro 等）正密集验证“300K 上下文自动压缩 + SDD 关键决策前置审查”的轻量工程节奏，强调能用几十 MB 本地脚本确定性解决的问题绝不上重型底座。",
+      "workflow": "现阶段网页采集与无头校验已能稳定跑通，不需要立刻换调试器；但后续遇到 B 端后台联调、第三方 API 鉴权排查或代理抓包冲突时，Verge 的 Local MCP 模式能把原本需要人工截图贴报错的排查变成自动读取抓包上下文。",
+      "scenario": "B 端交互页面联调排错、接口鉴权问题定位，以及大上下文长会话的确定性工程维护。",
+      "verdictDetail": "先观望，留作下轮复杂 Web/API 联调排错的轻量备选。",
+      "sources": [
+        {
+          "label": "Verge 发布说明 (@zzzgydi)",
+          "url": "https://x.com/zzzgydi/status/2138917813775655003"
+        },
+        {
+          "label": "工程节奏实践 (@chenchengpro)",
+          "url": "https://x.com/chenchengpro/status/2138700673239912465"
+        }
+      ]
+    }
+  ],
+  "editorial": [
+    {
+      "title": "“真实物理账本”比“花哨参数”更抗周期",
+      "body": "同样写“性能提升”，加一层缓存掩盖卡顿和拿掉多余渲染 Pass 让帧率翻倍，在 60fps 成品或实机交付面前一秒就会穿帮。无论是 @poteto 的反敷衍性能约束，还是 ComfyUI 节点把每条 API 直接明码标价成 $0.1144/s，本质都在做同一件事：去掉修辞水分，按真实硬件下限和真金白银算账。"
+    },
+    {
+      "title": "长上下文时代，工具的“克制”直接等于“利润”",
+      "body": "过去总觉得多挂几个自动化工具能提高上限，但 MCP 懒加载击穿 Prompt Caching 证明了一点：系统越大越容易把预算花在重复加载上下文的“内耗税”上。只把高频确定性动作留给常驻链路，把长尾探索丢给一次性沙箱，才能既保产出稳定性又保单集毛利。"
+    },
+    {
+      "title": "先拿“不靠奇观也立得住”的底座去接新效果",
+      "body": "新年这批新节点把 30s 音画同步和一键展 UV 的门槛又往下压了一截。越是自动化变便宜，B 端验收和头部内容反而越看重结构、节拍和真实逻辑——工具能接管流水线体力活，但不能替你定义什么画面该停顿、哪个参数对甲方真正有用。"
+    }
+  ]
+}
