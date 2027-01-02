@@ -197,11 +197,11 @@
       "url": "https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/blob/main/docs/lms-repair.md"
     },
     {
-      "name": "**`HyperFrames v0.10.76–0.10.86` & `HorizonKV v0.5.4`**（源输入零覆写保护 + 卡片裁剪/CSS隔离修复 + `--output` 变更 / Mac 52MB KV）",
-      "domain": "数字人与短视频工具链",
-      "note": "**[1/2 复核]** `0.10.86`（`1/1` 发布）继续修复翻转卡片裁剪导出（`#11352/#11350`）、页面 `img` 样式误伤视频尺寸（`#11346`）与 `<source>` 变量音轨单次播放（`#11038`），待确认后从 `0.10.75` 直升 `0.10.86`（脚本必加 `--output`）；`HorizonKV`（MIT，896★）`12/31` 更新，留作 M4 百万上下文备用",
+      "name": "**`HorizonKV v0.5.4`**（Mac 52MB KV / 百万上下文备用）",
+      "domain": "AI 视听工程",
+      "note": "`HyperFrames 0.10.86` 已转正升级；`ashhart/HKV`（MIT，896★，`12/31` 更新）留作后续 M4 百万上下文备用观察",
       "nextCheck": "2027-01-09",
-      "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.86"
+      "url": "https://github.com/ashhart/HKV"
     },
     {
       "name": "**腾讯 `Hy3D: 3D Part` & `Polygen Mesh 3.0`**（ComfyUI `#18660` 部件拆出独立 GLB + AI 四边面重拓扑）",
@@ -282,6 +282,18 @@
     }
   ],
   "adopted": [
+    {
+      "name": "**HyperFrames `0.10.86`**（源文件零覆写 + 卡片裁剪/CSS隔离修复 + 显式 `--output`）",
+      "date": "2027-01-02",
+      "domain": "数字人与短视频工具链",
+      "note": "本机由 `0.10.75` 实升 `0.10.86`（`doctor --json` 验证 `renderReady: true`）；补齐源文件只读保护、翻转卡片裁剪与全局 `img` 样式误拉伸导出视频修复，批处理脚本统一显式传 `-o/--output`"
+    },
+    {
+      "name": "**Agent 静态工具前缀与真瓶颈实测护栏**",
+      "date": "2027-01-02",
+      "domain": "AI 质检与 Agent 工程",
+      "note": "同会话固定工具列表防中途懒加载打穿 Prompt Caching 前缀哈希；Blender/WebGL/ffmpeg 性能优化禁靠缓存降精度绕过瓶颈，先测基准耗时、无实效提速立刻回滚"
+    },
     {
       "name": "**Agent 媒介优先级总则 + 反冗长清单减法门禁**",
       "date": "2026-12-29",
@@ -409,5 +421,5 @@
       "note": "以 `tree_hash` + `policy_digest` 硬封签配合 `sandbox-exec` 内核级禁写，并发调度内置 Gemini Neon、内置 Claude Opus 5.5 与 Codex GPT-6.3-Astra 做零上下文盲审，已在 `拆开现实.html`（`PASS_ALL`）与 `douyin-erq01` 上实测落盘"
     }
   ],
-  "updatedAt": "2027-01-02 08:32 CST"
+  "updatedAt": "2027-01-02 08:34 CST"
 }
